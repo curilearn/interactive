@@ -2,8 +2,15 @@
 <html lang="si">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CuriLearn Live - Cloud Classroom & Real-Time Student Sync</title>
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CuriLearn">
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -13,6 +20,7 @@
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
             background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
         }
         .slide-canvas {
             aspect-ratio: 16 / 9;
@@ -64,9 +72,9 @@
             <div>
                 <div class="flex items-center gap-1.5">
                     <h1 class="font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">CuriLearn</h1>
-                    <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-emerald-600 text-white rounded-md uppercase tracking-wider">CLOUD LIVE</span>
+                    <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-emerald-600 text-white rounded-md uppercase tracking-wider">PWA LIVE</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-medium -mt-0.5">GitHub Pages + Google Sheets Real-Time Sync</p>
+                <p class="text-[11px] text-slate-500 font-medium -mt-0.5">Phone • Laptop • Smart Board • Google Sheets</p>
             </div>
         </div>
 
@@ -86,28 +94,34 @@
             </button>
         </div>
 
-        <!-- Right Controls: Share Student Link, Load Lesson & DB Setup -->
-        <div id="teacher-nav-actions" class="flex items-center gap-2">
-            <button onclick="openShareModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition-all" title="Share Direct Join Link with Online Students">
-                <i class="fa-solid fa-share-nodes"></i> <span>Share Join Link</span>
+        <!-- Right Controls: Install App, Share Student Link, Load Lesson & DB Setup -->
+        <div class="flex items-center gap-2">
+            <button onclick="triggerPwaInstall()" id="btn-install-pwa" class="px-3 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition-all" title="Install App on Phone, Laptop or Smart Board">
+                <i class="fa-solid fa-download"></i> <span>Install App</span>
             </button>
-            <button onclick="openLoadLessonModal()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors" title="Load Saved Lesson from Google Sheets">
-                <i class="fa-solid fa-folder-open text-indigo-600"></i> <span class="hidden md:inline">Load</span>
-            </button>
-            <div id="sync-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                <span>Setup Required</span>
+
+            <div id="teacher-nav-actions" class="flex items-center gap-2">
+                <button onclick="openShareModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition-all" title="Share Direct Join Link with Online Students">
+                    <i class="fa-solid fa-share-nodes"></i> <span class="hidden sm:inline">Share Join Link</span>
+                </button>
+                <button onclick="openLoadLessonModal()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors" title="Load Saved Lesson from Google Sheets">
+                    <i class="fa-solid fa-folder-open text-indigo-600"></i> <span class="hidden md:inline">Load</span>
+                </button>
+                <div id="sync-badge" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span>Setup Required</span>
+                </div>
+                <button onclick="openSettingsModal()" class="p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl border border-slate-200 transition-colors" title="Google Sheets & AI API Settings">
+                    <i class="fa-solid fa-gear text-base"></i>
+                </button>
             </div>
-            <button onclick="openSettingsModal()" class="p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl border border-slate-200 transition-colors" title="Google Sheets & AI API Settings">
-                <i class="fa-solid fa-gear text-base"></i>
-            </button>
         </div>
     </nav>
 
     <!-- ==================== 1. TEACHER STUDIO VIEW ==================== -->
     <main id="view-teacher" class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        <!-- Left Sidebar: Slides & AI Generator -->
-        <aside class="w-full lg:w-80 bg-white border-r border-slate-200 flex flex-col lg:h-[calc(100vh-61px)]">
+        <!-- Left Sidebar: Slides, AI Generator & PPTX Upload -->
+        <aside class="w-full lg:w-80 bg-white border-r border-slate-200 flex flex-col lg:h-[calc(100vh-105px)]">
             <div class="p-3.5 border-b border-slate-100 space-y-2.5">
                 <div class="grid grid-cols-2 gap-2">
                     <button onclick="openAIGeneratorModal()" class="py-2.5 px-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5" title="Generate with AI">
@@ -162,7 +176,7 @@
                     <!-- Dynamic Slide Preview -->
                 </div>
 
-                <!-- Quick 1-Click Convert / Insert Interactive Activity Bar (Great after PPTX Import!) -->
+                <!-- Quick 1-Click Insert Interactive Activity Bar -->
                 <div class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-extrabold text-slate-600"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Insert Interactive Slide:</span>
                     <div class="flex flex-wrap gap-1.5">
@@ -247,7 +261,7 @@
         </section>
     </main>
 
-    <!-- ==================== 2. LIVE PRESENTATION VIEW ==================== -->
+    <!-- ==================== 2. LIVE PRESENTATION / SMART BOARD VIEW ==================== -->
     <main id="view-present" class="hidden flex-1 bg-slate-950 text-white flex flex-col justify-between p-4 lg:p-6 relative overflow-hidden">
         <!-- Top Presenter Control Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 backdrop-blur px-5 py-3 rounded-2xl border border-slate-800 z-10">
@@ -273,20 +287,20 @@
 
             <div class="flex items-center gap-2">
                 <!-- Teacher Privacy Toggle: Reveal Real Names vs Nicknames on Screen -->
-                <button onclick="toggleTeacherRealNameReveal()" id="btn-reveal-realnames" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5" title="Show or Hide Real Student Names on Projector Screen">
+                <button onclick="toggleTeacherRealNameReveal()" id="btn-reveal-realnames" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5" title="Show or Hide Real Student Names on Projector/Smart Board">
                     <i class="fa-solid fa-user-secret text-amber-400"></i>
                     <span id="reveal-realnames-label">Nicknames Mode</span>
                 </button>
 
                 <!-- Auto-Sync Live Polling Toggle -->
-                <button onclick="toggleAutoLiveSync()" id="btn-auto-sync" class="px-3 py-1.5 bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1.5" title="Automatically fetches student responses from Google Sheets every 4 seconds">
+                <button onclick="toggleAutoLiveSync()" id="btn-auto-sync" class="px-3 py-1.5 bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1.5">
                     <span id="auto-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     <span id="auto-sync-label">Auto-Sync ON</span>
                 </button>
                 <button onclick="fetchResponsesFromSheets(true)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-rotate"></i> Sync
                 </button>
-                <button onclick="openOnlineStudentsModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs font-extrabold flex items-center gap-1.5 cursor-pointer" title="View Connected Online Students (Real Names + Nicknames)">
+                <button onclick="openOnlineStudentsModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-users text-emerald-400"></i> <span id="online-students-count">0</span> Online
                 </button>
             </div>
@@ -299,19 +313,22 @@
             </div>
         </div>
 
-        <!-- Bottom Presenter Navigation & Quick Tools -->
+        <!-- Bottom Presenter Navigation & Smart Board Controls -->
         <div class="flex flex-wrap items-center justify-between gap-3 max-w-5xl mx-auto w-full bg-slate-900/90 px-5 py-3 rounded-2xl border border-slate-800 z-10">
             <button onclick="prevSlide()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left"></i> Prev
             </button>
 
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="present-slide-indicator" class="font-extrabold text-xs sm:text-sm text-slate-300 px-2">Slide 1 / 5</span>
-                <button onclick="pickRandomStudent()" class="px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 rounded-lg text-xs font-bold" title="Pick a random online student">
+                <button onclick="pickRandomStudent()" class="px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 rounded-lg text-xs font-bold">
                     🎲 Random Student
                 </button>
                 <button onclick="triggerConfetti()" class="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-bold">
                     🎉 Celebrate
+                </button>
+                <button onclick="toggleSmartBoardFullscreen()" id="btn-smartboard-fs" class="px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold" title="Full Screen Mode for Smart Boards">
+                    <i class="fa-solid fa-expand mr-1"></i> Smart Board Fullscreen
                 </button>
             </div>
 
@@ -321,7 +338,7 @@
         </div>
     </main>
 
-    <!-- ==================== 3. STUDENT INTERACTIVE APP (REAL NAME + NICKNAME) ==================== -->
+    <!-- ==================== 3. STUDENT INTERACTIVE APP (PHONE / LAPTOP / PWA) ==================== -->
     <main id="view-student" class="hidden flex-1 bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center p-4">
         <!-- Join Screen -->
         <div id="student-join-card" class="bg-white w-full max-w-md p-7 sm:p-8 rounded-3xl shadow-2xl border border-white text-center space-y-5">
@@ -353,7 +370,7 @@
                     </div>
                 </div>
 
-                <!-- Real Name Input (Private to Teacher & Marks Sheet) -->
+                <!-- Real Name Input -->
                 <div>
                     <label class="block text-[11px] font-extrabold text-emerald-700 uppercase mb-1">
                         <i class="fa-solid fa-lock mr-1"></i>2. ඔබේ සැබෑ නම (Real Name - ගුරුවරයාට පමණක් පෙනේ)
@@ -361,7 +378,7 @@
                     <input type="text" id="student-realname-input" placeholder="උදා: කසුන් පෙරේරා (ලකුණු එකතු වන නම)" class="w-full p-3 bg-emerald-50/40 border-2 border-emerald-200 rounded-2xl text-sm font-bold focus:border-emerald-500 outline-none">
                 </div>
 
-                <!-- Nickname Input (Public to Classmates) -->
+                <!-- Nickname Input -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="block text-[11px] font-extrabold text-indigo-600 uppercase">
@@ -382,7 +399,6 @@
 
         <!-- Active Student Interaction Card -->
         <div id="student-active-card" class="hidden bg-white w-full max-w-lg p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-100 space-y-5">
-            <!-- Student Header -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl bg-indigo-100 border-2 border-indigo-200 flex items-center justify-center text-2xl shadow-sm" id="student-avatar">🦊</div>
@@ -400,13 +416,12 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="studentSyncSlide(true)" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-xl font-bold transition-colors" title="Sync with Teacher's Current Slide">
+                    <button onclick="studentSyncSlide(true)" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-xl font-bold transition-colors">
                         <i class="fa-solid fa-rotate mr-1"></i> Sync
                     </button>
                 </div>
             </div>
 
-            <!-- Question / Prompt -->
             <div>
                 <div class="flex items-center justify-between">
                     <span id="student-slide-badge" class="px-2.5 py-1 bg-purple-50 text-purple-700 rounded-lg text-[11px] font-extrabold uppercase">Slide 1</span>
@@ -416,12 +431,8 @@
                 <p id="student-question-body" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
             </div>
 
-            <!-- Dynamic Student Input Area -->
-            <div id="student-input-area" class="space-y-3.5">
-                <!-- Injected based on slide type -->
-            </div>
+            <div id="student-input-area" class="space-y-3.5"></div>
 
-            <!-- Submission & AI Feedback Card -->
             <div id="student-submitted-msg" class="hidden p-5 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-3">
                 <div class="w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow">
                     <i class="fa-solid fa-check"></i>
@@ -430,14 +441,12 @@
                     <p class="font-extrabold text-emerald-900 text-base">පිළිතුර සාර්ථකව Google Sheet වෙත යොමු විය!</p>
                     <p id="student-points-earned-text" class="text-xs font-bold text-emerald-700 mt-0.5">+100 Points credited to your Real Name!</p>
                 </div>
-                <!-- Instant AI Tutor Feedback Box -->
                 <div id="student-ai-feedback-box" class="hidden text-left bg-white p-3.5 rounded-xl border border-emerald-200 shadow-sm space-y-1">
                     <p class="text-[11px] font-extrabold text-purple-600 uppercase"><i class="fa-solid fa-sparkles mr-1"></i> AI Tutor Feedback</p>
                     <p id="student-ai-feedback-text" class="text-xs text-slate-700 font-medium leading-relaxed"></p>
                 </div>
             </div>
 
-            <!-- Live Emoji Reaction Bar -->
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400">Live Reactions:</span>
                 <div class="flex gap-2">
@@ -468,7 +477,6 @@
             </div>
         </div>
 
-        <!-- Summary KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                 <p class="text-xs font-bold text-slate-400 uppercase">Registered Students</p>
@@ -488,7 +496,6 @@
             </div>
         </div>
 
-        <!-- Student Total Marks Summary Table (Real Name + Nickname + Total Score) -->
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-emerald-50/50">
                 <div>
@@ -507,14 +514,11 @@
                             <th class="py-3 px-4">Total Marks (මුළු ලකුණු)</th>
                         </tr>
                     </thead>
-                    <tbody id="student-marks-summary-body" class="text-xs divide-y divide-slate-100">
-                        <!-- Populated dynamically -->
-                    </tbody>
+                    <tbody id="student-marks-summary-body" class="text-xs divide-y divide-slate-100"></tbody>
                 </table>
             </div>
         </div>
 
-        <!-- Detailed Responses Table -->
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex justify-between items-center">
                 <h3 class="font-extrabold text-base text-slate-800">සියලුම පිළිතුරු විස්තරය (Detailed Submission Log)</h3>
@@ -532,13 +536,52 @@
                             <th class="py-3 px-4">Points</th>
                         </tr>
                     </thead>
-                    <tbody id="analytics-table-body" class="text-xs divide-y divide-slate-100">
-                        <!-- Populated dynamically -->
-                    </tbody>
+                    <tbody id="analytics-table-body" class="text-xs divide-y divide-slate-100"></tbody>
                 </table>
             </div>
         </div>
     </main>
+
+    <!-- ==================== MODAL: PWA INSTALL GUIDE ==================== -->
+    <div id="modal-pwa-guide" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-800">Install CuriLearn App (PWA)</h3>
+                        <p class="text-xs text-slate-500">Phone, Laptop හෝ Smart Board එකට App එකක් ලෙස ස්ථාපනය කරන්න</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-pwa-guide')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-700">
+                <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-1">
+                    <p class="font-extrabold text-indigo-800"><i class="fa-brands fa-android text-emerald-600 mr-1.5"></i> Android Phone / Smart Board (Chrome):</p>
+                    <p>1. Browser එකේ ඉහළ දකුණු කෙළවරේ ඇති <strong>Menu (⋮)</strong> ඔබන්න.</p>
+                    <p>2. <strong>"Install app"</strong> හෝ <strong>"Add to Home screen"</strong> තෝරන්න.</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <p class="font-extrabold text-slate-800"><i class="fa-brands fa-apple text-slate-800 mr-1.5"></i> iPhone / iPad (Safari):</p>
+                    <p>1. පහළ ඇති <strong>Share (<i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> බොත්තම ඔබන්න.</p>
+                    <p>2. <strong>"Add to Home Screen"</strong> තෝරා <strong>Add</strong> ඔබන්න.</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-1">
+                    <p class="font-extrabold text-emerald-800"><i class="fa-solid fa-laptop text-emerald-600 mr-1.5"></i> Windows / Mac Laptop (Chrome / Edge):</p>
+                    <p>1. Address bar එකේ දකුණු කෙළවරේ ඇති <strong>Install (<i class="fa-solid fa-download"></i>)</strong> අයිකනය ක්ලික් කරන්න.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="closeModal('modal-pwa-guide')" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-extrabold">Got It!</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== MODAL: SHARE DIRECT STUDENT JOIN LINK ==================== -->
     <div id="modal-share" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -550,7 +593,7 @@
 
             <div class="space-y-3">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    පහත <strong>Direct Join Link</strong> එක WhatsApp හෝ Zoom Chat හරහා සිසුන්ට යවන්න. එම Link එක ක්ලික් කළ විට සිසුන්ට තම <strong>සැබෑ නම</strong> සහ <strong>Nickname</strong> ඇතුළත් කර පන්තියට සම්බන්ධ විය හැක!
+                    පහත <strong>Direct Join Link</strong> එක WhatsApp හෝ Zoom Chat හරහා සිසුන්ට යවන්න. එම Link එක විවෘත කළ විට සිසුන්ට තම <strong>Phone / Laptop</strong> එකට <strong>Install App</strong> කරගෙන සම්බන්ධ විය හැක!
                 </p>
 
                 <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
@@ -558,13 +601,12 @@
                     <p id="share-modal-pin" class="font-mono text-3xl font-extrabold text-indigo-700 tracking-widest mt-0.5">482910</p>
                 </div>
 
-                <!-- QR Code Image -->
                 <div class="flex justify-center py-2">
                     <img id="share-qr-img" src="" alt="Join QR Code" class="w-36 h-36 rounded-2xl border-2 border-slate-200 p-1.5 bg-white shadow-sm">
                 </div>
 
                 <div class="text-left">
-                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Direct Student Join URL (GitHub Pages Link)</label>
+                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1">Direct Student Join URL (PWA Enabled)</label>
                     <div class="flex gap-2">
                         <input type="text" id="share-link-input" readonly class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-700 outline-none">
                         <button onclick="copyShareLink()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-extrabold shrink-0">
@@ -576,7 +618,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL: ONLINE STUDENTS ROSTER (TEACHER VIEW: REAL NAME + NICKNAME) ==================== -->
+    <!-- ==================== MODAL: ONLINE STUDENTS ROSTER ==================== -->
     <div id="modal-students-list" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 text-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -589,9 +631,7 @@
                 </div>
                 <button onclick="closeModal('modal-students-list')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <div id="online-students-roster" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar">
-                <!-- Populated dynamically -->
-            </div>
+            <div id="online-students-roster" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar"></div>
         </div>
     </div>
 
@@ -614,11 +654,11 @@
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">1. පාඩමේ මාතෘකාව (Any Topic)</label>
-                    <input type="text" id="ai-topic-input" placeholder="උදා: ප්‍රභාසංශ්ලේෂණය, ශ්‍රී ලංකාවේ වාරි කර්මාන්තය, Artificial Intelligence, World War II..." class="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl text-sm font-bold focus:border-purple-500 outline-none">
+                    <input type="text" id="ai-topic-input" placeholder="උදා: ප්‍රභාසංශ්ලේෂණය, ශ්‍රී ලංකාවේ වාරි කර්මාන්තය, Artificial Intelligence..." class="w-full p-3 bg-slate-50 border-2 border-slate-200 rounded-xl text-sm font-bold focus:border-purple-500 outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">2. විශේෂ කරුණු / අනුමාතෘකා (Optional Key Points / Subtopics)</label>
+                    <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">2. විශේෂ කරුණු / අනුමාතෘකා (Optional Key Points)</label>
                     <textarea id="ai-subtopics-input" rows="2" placeholder="උදා: හැඳින්වීම, වැදගත්කම, උදාහරණ සහ ප්‍රශ්න ඇතුළත් කරන්න..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:border-purple-500 outline-none"></textarea>
                 </div>
 
@@ -655,8 +695,7 @@
                         <label class="text-[11px] font-extrabold text-purple-800 uppercase"><i class="fa-solid fa-key mr-1"></i>Gemini API Key (Real AI Content සඳහා)</label>
                         <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-[10px] font-bold text-indigo-600 hover:underline">Get Free API Key ↗</a>
                     </div>
-                    <input type="password" id="ai-modal-gemini-key" placeholder="AIzaSy... (API Key ඇතුළත් කළ විට ඕනෑම මාතෘකාවකට සැබෑ AI කරුණු සාදයි)" class="w-full p-2.5 bg-white border border-purple-200 rounded-xl text-xs font-mono outline-none">
-                    <p class="text-[10px] text-slate-500">API Key නොමැති වුවද Smart Wikipedia + Structured Engine මගින් ස්වයංක්‍රීයව Slides නිර්මාණය වේ.</p>
+                    <input type="password" id="ai-modal-gemini-key" placeholder="AIzaSy..." class="w-full p-2.5 bg-white border border-purple-200 rounded-xl text-xs font-mono outline-none">
                 </div>
             </div>
 
@@ -664,6 +703,57 @@
                 <button onclick="closeModal('modal-ai')" class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
                 <button onclick="generateAILesson()" id="btn-generate-ai" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl text-xs font-extrabold shadow-md hover:shadow-lg flex items-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Presentation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PPTX UPLOAD & INTERACTIVE CONVERTER ==================== -->
+    <div id="modal-pptx" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-file-powerpoint"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-800">PowerPoint (.pptx) Upload කරන්න</h3>
+                        <p class="text-xs text-slate-500">ඔබේ PPTX ගොනුව Interactive Presentation එකක් බවට පත් කරන්න</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-pptx')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="space-y-4">
+                <label for="pptx-file-input" id="pptx-drop-zone" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-orange-300 rounded-2xl bg-orange-50/50 hover:bg-orange-50 cursor-pointer transition-all p-4 text-center">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-orange-500 mb-2"></i>
+                    <p class="text-sm font-extrabold text-slate-700" id="pptx-file-label">PowerPoint (.pptx) ගොනුව තෝරන්න හෝ මෙතැනට ඇද දමන්න</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Supports standard .pptx presentation files</p>
+                    <input id="pptx-file-input" type="file" accept=".pptx" class="hidden" onchange="handlePptxFileSelect(event)">
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Import Mode</label>
+                        <select id="pptx-import-mode" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
+                            <option value="replace">🔄 Replace Current Lesson</option>
+                            <option value="append">➕ Append to Current Slides</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Auto-Add Interactive Activities</label>
+                        <select id="pptx-auto-interactive" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
+                            <option value="yes" selected>✨ Yes (Quiz & Word Cloud එක් කරන්න)</option>
+                            <option value="no">📄 No (Content Slides පමණක් ගන්න)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeModal('modal-pptx')" class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+                <button onclick="processPptxUpload()" id="btn-process-pptx" class="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-xl text-xs font-extrabold shadow-md hover:shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-file-import"></i> Import & Convert PPTX
                 </button>
             </div>
         </div>
@@ -682,9 +772,7 @@
                 </div>
                 <button onclick="closeModal('modal-leaderboard')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <div id="leaderboard-list" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar">
-                <!-- Populated dynamically -->
-            </div>
+            <div id="leaderboard-list" class="space-y-2.5 max-h-80 overflow-y-auto custom-scrollbar"></div>
         </div>
     </div>
 
@@ -724,13 +812,13 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">2. Gemini API Key (Optional - AI Lesson & Student Auto-Feedback සඳහා)</label>
+                    <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1">2. Gemini API Key (Optional)</label>
                     <input type="password" id="settings-gemini-key" placeholder="AIzaSy..." class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-purple-500 outline-none">
                 </div>
 
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-700">Updated Google Apps Script Code (Real Name + Nickname + Marks සඳහා):</span>
+                        <span class="text-xs font-bold text-slate-700">Google Apps Script Code (Copy කර Google Sheet > Extensions > Apps Script හි Deploy කරන්න):</span>
                         <button onclick="copyAppsScript()" class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-md font-bold hover:bg-indigo-700">
                             <i class="fa-regular fa-copy mr-1"></i> Copy Script
                         </button>
@@ -858,66 +946,6 @@ function doGet(e) {
         </div>
     </div>
 
-
-
-    <!-- ==================== MODAL: PPTX UPLOAD & INTERACTIVE CONVERTER ==================== -->
-    <div id="modal-pptx" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-sm">
-                        <i class="fa-solid fa-file-powerpoint"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-lg text-slate-800">PowerPoint (.pptx) Upload කරන්න</h3>
-                        <p class="text-xs text-slate-500">ඔබේ PPTX ගොනුව Interactive Presentation එකක් බවට පත් කරන්න</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('modal-pptx')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-
-            <div class="space-y-4">
-                <!-- Drag & Drop / File Picker Zone -->
-                <label for="pptx-file-input" id="pptx-drop-zone" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-orange-300 rounded-2xl bg-orange-50/50 hover:bg-orange-50 cursor-pointer transition-all p-4 text-center">
-                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-orange-500 mb-2"></i>
-                    <p class="text-sm font-extrabold text-slate-700" id="pptx-file-label">PowerPoint (.pptx) ගොනුව තෝරන්න හෝ මෙතැනට ඇද දමන්න</p>
-                    <p class="text-[11px] text-slate-400 mt-1">Supports standard .pptx presentation files</p>
-                    <input id="pptx-file-input" type="file" accept=".pptx" class="hidden" onchange="handlePptxFileSelect(event)">
-                </label>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Import Mode (ඇතුළත් කරන ආකාරය)</label>
-                        <select id="pptx-import-mode" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
-                            <option value="replace">🔄 Replace Current Lesson (නව පාඩමක් ලෙස)</option>
-                            <option value="append">➕ Append to Current Slides (දැනට ඇති පාඩමට)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Auto-Add Interactive Activities</label>
-                        <select id="pptx-auto-interactive" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
-                            <option value="yes" selected>✨ Yes (Slides අතරට Quiz/Poll එක් කරන්න)</option>
-                            <option value="no">📄 No (Content Slides පමණක් ගන්න)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-100 text-xs text-slate-600 space-y-1">
-                    <p class="font-extrabold text-indigo-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> උපදෙස් (How it works):</p>
-                    <p>• ඔබේ PPTX ගොනුවේ ඇති සියලුම Slides, මාතෘකා, කරුණු සහ පින්තූර ස්වයංක්‍රීයව පද්ධතියට ලබා ගනී.</p>
-                    <p>• ඉන්පසු Studio හරහා ඕනෑම Slide එකක <strong>Activity Type</strong> එක (Quiz, Poll, Word Cloud, Drawing) වෙනස් කර සිසුන් සමඟ සජීවීව පාඩම කළ හැක!</p>
-                </div>
-            </div>
-
-            <div class="flex justify-end gap-3 pt-2">
-                <button onclick="closeModal('modal-pptx')" class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
-                <button onclick="processPptxUpload()" id="btn-process-pptx" class="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-xl text-xs font-extrabold shadow-md hover:shadow-lg flex items-center gap-2">
-                    <i class="fa-solid fa-file-import"></i> Import & Convert PPTX
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-white border-t border-slate-200 py-3.5 px-6 text-center text-xs sm:text-sm font-semibold text-slate-500 mt-auto">
         <p>&copy; 2026 <span class="text-slate-300 mx-1.5">|</span> <span class="text-slate-700 font-bold">Kelum Konara</span> <span class="text-slate-300 mx-1.5">|</span> <span class="font-extrabold text-slate-800">Smart<span class="text-emerald-600">Soft</span></span></p>
@@ -930,6 +958,98 @@ function doGet(e) {
     </div>
 
     <script>
+        // ==================== SINGLE-FILE PWA ENGINE (MANIFEST + SERVICE WORKER + INSTALL) ====================
+        let deferredPwaPrompt = null;
+
+        function initSingleFilePWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#4f46e5"/>
+                        <stop offset="100%" stop-color="#9333ea"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="url(#g)"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="250" fill="#ffffff">🚀</text>
+            </svg>`;
+            const iconDataUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+            document.getElementById('apple-touch-icon-link').href = iconDataUrl;
+
+            const startUrl = window.location.href;
+            const manifestObj = {
+                name: "CuriLearn Live Classroom",
+                short_name: "CuriLearn",
+                description: "Interactive AI Classroom, Live Quizzes & Smart Board Platform",
+                start_url: startUrl,
+                display: "standalone",
+                background_color: "#f1f5f9",
+                theme_color: "#4f46e5",
+                orientation: "any",
+                icons: [
+                    { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            document.getElementById('pwa-manifest-link').href = URL.createObjectURL(manifestBlob);
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                const swCode = `
+                    const CACHE_NAME = 'curilearn-pwa-v1';
+                    self.addEventListener('install', (e) => { self.skipWaiting(); });
+                    self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
+                    self.addEventListener('fetch', (e) => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            fetch(e.request).then((res) => {
+                                const resClone = res.clone();
+                                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone)).catch(() => {});
+                                return res;
+                            }).catch(() => caches.match(e.request))
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (e) {}
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            const btn = document.getElementById('btn-install-pwa');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPwaPrompt = null;
+            showToast('CuriLearn App සාර්ථකව Install විය! 🎉');
+        });
+
+        async function triggerPwaInstall() {
+            if (deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                const { outcome } = await deferredPwaPrompt.userChoice;
+                if (outcome === 'accepted') deferredPwaPrompt = null;
+            } else {
+                document.getElementById('modal-pwa-guide').classList.remove('hidden');
+            }
+        }
+
+        function toggleSmartBoardFullscreen() {
+            const elem = document.documentElement;
+            const btn = document.getElementById('btn-smartboard-fs');
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) elem.requestFullscreen();
+                btn.innerHTML = '<i class="fa-solid fa-compress mr-1"></i> Exit Fullscreen';
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                btn.innerHTML = '<i class="fa-solid fa-expand mr-1"></i> Smart Board Fullscreen';
+            }
+        }
+
         // ==================== STATE MANAGEMENT ====================
         let state = {
             pin: '482910',
@@ -989,7 +1109,6 @@ function doGet(e) {
             responses: []
         };
 
-        // Helper: Display either Public Nickname or Teacher Real Name depending on toggle
         function getDisplayIdentity(r) {
             if (state.showRealNamesOnStage && r.realName) {
                 return `${r.realName} (${r.nickname})`;
@@ -999,6 +1118,7 @@ function doGet(e) {
 
         // ==================== URL PARAMETER HANDLING ====================
         window.onload = async () => {
+            initSingleFilePWA();
             const urlParams = new URLSearchParams(window.location.search);
             const paramPin = urlParams.get('pin');
             const paramSheet = urlParams.get('sheet');
@@ -1056,10 +1176,10 @@ function doGet(e) {
         function updateSyncBadge() {
             const badge = document.getElementById('sync-badge');
             if (state.sheetsUrl) {
-                badge.className = 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                badge.className = 'hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
                 badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Google Sheets Live</span>';
             } else {
-                badge.className = 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200';
+                badge.className = 'hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200';
                 badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>Setup Sheet URL</span>';
             }
         }
@@ -1263,7 +1383,7 @@ function doGet(e) {
                     ${slide.imageUrl ? `<img src="${slide.imageUrl}" class="w-40 h-40 lg:w-52 lg:h-52 object-cover rounded-2xl shadow-lg border-2 border-white/30 shrink-0" alt="Slide Visual">` : ''}
                 </div>
                 <div class="flex items-center justify-between text-[11px] opacity-60 font-semibold">
-                    <span>CuriLearn Cloud Live</span>
+                    <span>CuriLearn PWA Live</span>
                     <span>PIN: ${state.pin}</span>
                 </div>
             `;
@@ -1345,7 +1465,6 @@ function doGet(e) {
             }));
         }
 
-
         // ==================== PPTX FILE UPLOAD & PARSER ====================
         let selectedPptxFile = null;
 
@@ -1384,10 +1503,7 @@ function doGet(e) {
         });
 
         async function processPptxUpload() {
-            if (!selectedPptxFile) {
-                showToast('කරුණාකර පළමුව .pptx ගොනුවක් තෝරන්න!');
-                return;
-            }
+            if (!selectedPptxFile) return showToast('කරුණාකර පළමුව .pptx ගොනුවක් තෝරන්න!');
 
             const btn = document.getElementById('btn-process-pptx');
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Reading PPTX...';
@@ -1399,15 +1515,9 @@ function doGet(e) {
 
                 const slideFiles = Object.keys(zip.files)
                     .filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name))
-                    .sort((a, b) => {
-                        const numA = parseInt(a.match(/slide(\d+)\.xml/)[1], 10);
-                        const numB = parseInt(b.match(/slide(\d+)\.xml/)[1], 10);
-                        return numA - numB;
-                    });
+                    .sort((a, b) => parseInt(a.match(/slide(\d+)\.xml/)[1], 10) - parseInt(b.match(/slide(\d+)\.xml/)[1], 10));
 
-                if (slideFiles.length === 0) {
-                    throw new Error('No slides found inside this PPTX file.');
-                }
+                if (slideFiles.length === 0) throw new Error('No slides found inside this PPTX file.');
 
                 const themes = ['purple', 'light', 'blue', 'light', 'emerald', 'light', 'dark'];
                 const parsedSlides = [];
@@ -1435,8 +1545,7 @@ function doGet(e) {
                         const rels = Array.from(relsDoc.getElementsByTagName('Relationship'));
                         const imgRel = rels.find(r => (r.getAttribute('Type') || '').includes('/image'));
                         if (imgRel) {
-                            let target = imgRel.getAttribute('Target') || '';
-                            target = target.replace('../', 'ppt/');
+                            let target = (imgRel.getAttribute('Target') || '').replace('../', 'ppt/');
                             if (zip.files[target]) {
                                 const ext = target.split('.').pop().toLowerCase();
                                 const mime = ext === 'png' ? 'image/png' : (ext === 'gif' ? 'image/gif' : 'image/jpeg');
@@ -1517,7 +1626,7 @@ function doGet(e) {
                 showToast(`PPTX Slides ${parsedSlides.length} ක් සාර්ථකව ඇතුළත් විය! 🎉`);
             } catch (err) {
                 console.error(err);
-                showToast('PPTX ගොනුව කියවීමේ දෝෂයකි. වලංගු .pptx ගොනුවක් දැයි පරීක්ෂා කරන්න.');
+                showToast('PPTX ගොනුව කියවීමේ දෝෂයකි.');
             } finally {
                 btn.innerHTML = '<i class="fa-solid fa-file-import"></i> Import & Convert PPTX';
                 btn.disabled = false;
@@ -1618,14 +1727,13 @@ function doGet(e) {
                 if (state.geminiKey) {
                     const prompt = `You are an expert instructional designer creating an interactive Curipod-style classroom presentation on "${topic}"${subtopics ? ` focusing on: ${subtopics}` : ''} for ${grade} level students in ${lang === 'si' ? 'Sinhala (සිංහල)' : 'English'}.
                     Generate exactly ${slideCount} engaging, educational, and factually accurate slides.
-                    Mix slide types naturally across the deck: start with an engaging "content" title/intro slide, include informative "content" slides explaining key concepts clearly, and interleave interactive activities ("wordcloud", "quiz", "brainstorm", "open").
                     Return ONLY a valid JSON array of ${slideCount} objects with these exact keys:
                     - "type": one of ["content", "wordcloud", "quiz", "brainstorm", "open", "poll"]
                     - "theme": one of ["purple", "blue", "light", "emerald", "amber", "rose", "dark"]
                     - "timer": integer (0 for "content", 30 or 45 for interactive slides)
-                    - "title": string (clear, engaging heading or question)
-                    - "body": string (for "content" slides: 2-3 informative sentences or bullet points separated by newlines; for interactive slides: clear instructions for students)
-                    - "options": array of strings (4 realistic choices if type is "quiz" or "poll", 2-3 categories if type is "brainstorm", empty [] otherwise)
+                    - "title": string
+                    - "body": string
+                    - "options": array of strings (4 choices if quiz/poll, 2-3 categories if brainstorm, empty [] otherwise)
                     - "correctAnswer": string (must match one exact string from "options" if type is "quiz", otherwise "")
                     Output ONLY raw JSON array without any markdown formatting or backticks.`;
 
@@ -1647,7 +1755,6 @@ function doGet(e) {
                         correctAnswer: s.correctAnswer || ''
                     }));
                 } else {
-                    // Smart Wikipedia + Structured Template Engine (Works without API Key for ANY topic!)
                     const wiki = await fetchWikiSummaryForTopic(topic, lang);
                     const sentences = wiki?.extract ? wiki.extract.split('. ').filter(s => s.trim().length > 15) : [];
                     const mainSummary = sentences.length > 0
@@ -1688,7 +1795,6 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
                         ];
                     }
 
-                    // Select exact requested slide count
                     let selected = baseSlides.slice(0, slideCount);
                     while (selected.length < slideCount) {
                         selected.push({
@@ -1911,7 +2017,7 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
                     ${slide.imageUrl && slide.type === 'content' ? `<img src="${slide.imageUrl}" class="w-56 h-56 object-cover rounded-2xl shadow-xl border-2 border-white/30 shrink-0">` : ''}
                 </div>
                 <div class="text-[11px] opacity-60 flex justify-between font-bold">
-                    <span>CuriLearn Cloud Live</span>
+                    <span>CuriLearn PWA Live</span>
                     <span>Real-Time Google Sheets Sync</span>
                 </div>
             `;
@@ -1941,7 +2047,6 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
             confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
         }
 
-        // Teacher Roster Modal: Shows Real Name + Nickname side by side!
         function openOnlineStudentsModal() {
             const modal = document.getElementById('modal-students-list');
             modal.classList.remove('hidden');
@@ -2065,7 +2170,6 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
                     btn.disabled = false;
                     return showToast('මෙම PIN අංකයට අදාළ පාඩමක් හමු නොවීය! Teacher Save කර ඇත්දැයි බලන්න.');
                 }
-                // Register Real Name + Nickname in Google Sheet
                 try {
                     await fetch(state.sheetsUrl, {
                         method: 'POST', mode: 'no-cors',
@@ -2159,7 +2263,7 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
                     </div>`;
             } else if (slide.type === 'poll' || slide.type === 'quiz') {
                 inputArea.innerHTML = (slide.options || []).map((opt, idx) => `
-                    <button onclick="submitStudentAnswer('${opt.replace(/'/g, "\'")}')" class="w-full p-3.5 text-left rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm text-slate-700 transition-all flex items-center gap-3">
+                    <button onclick="submitStudentAnswer('${opt.replace(/'/g, "'")}')" class="w-full p-3.5 text-left rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm text-slate-700 transition-all flex items-center gap-3">
                         <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0">${String.fromCharCode(65+idx)}</span>
                         <span>${opt}</span>
                     </button>
@@ -2315,7 +2419,6 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
             document.getElementById('analytics-lesson-title').innerText = state.title;
             document.getElementById('analytics-pin').innerText = state.pin;
 
-            // Group marks by Real Name
             const studentTotals = new Map();
             state.onlineStudents.forEach(s => {
                 const key = s.realName || s.nickname;
@@ -2344,7 +2447,6 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
             const top = sortedStudents[0];
             document.getElementById('stat-top-student').innerText = top ? `${top.realName} (${top.totalPoints} pts)` : '—';
 
-            // Populate Student Total Marks Summary Table
             const summaryBody = document.getElementById('student-marks-summary-body');
             if (sortedStudents.length === 0) {
                 summaryBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">තවමත් සිසුන්ගේ දත්ත නොමැත.</td></tr>';
@@ -2360,7 +2462,6 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
                 `).join('');
             }
 
-            // Populate Detailed Submissions Table
             const tbody = document.getElementById('analytics-table-body');
             tbody.innerHTML = state.responses.map(r => `
                 <tr class="hover:bg-slate-50">
@@ -2375,10 +2476,12 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
         }
 
         function exportReportCSV() {
-            let csv = 'Real Name,Nickname,Slide Number,Activity Type,Response,Points\n';
+            let csv = 'Real Name,Nickname,Slide Number,Activity Type,Response,Points
+';
             state.responses.forEach(r => {
                 const cleanAns = r.slideType === 'drawing' ? '[Drawing]' : `"${String(r.answer).replace(/"/g, '""')}"`;
-                csv += `"${r.realName || ''}","${r.nickname || ''}",${Number(r.slideIndex) + 1},"${r.slideType}",${cleanAns},${r.points || 100}\n`;
+                csv += `"${r.realName || ''}","${r.nickname || ''}",${Number(r.slideIndex) + 1},"${r.slideType}",${cleanAns},${r.points || 100}
+`;
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');

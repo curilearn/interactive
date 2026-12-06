@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CuriLearn Live - Cloud Classroom & Real-Time Student Sync</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -108,9 +109,14 @@
         <!-- Left Sidebar: Slides & AI Generator -->
         <aside class="w-full lg:w-80 bg-white border-r border-slate-200 flex flex-col lg:h-[calc(100vh-61px)]">
             <div class="p-3.5 border-b border-slate-100 space-y-2.5">
-                <button onclick="openAIGeneratorModal()" class="w-full py-2.5 px-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Full Lesson Generator
-                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openAIGeneratorModal()" class="py-2.5 px-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5" title="Generate with AI">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Generate
+                    </button>
+                    <button onclick="openPptxUploadModal()" class="py-2.5 px-3 bg-gradient-to-r from-orange-500 to-amber-600 hover:opacity-95 text-white rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5" title="Upload PowerPoint (.pptx) File">
+                        <i class="fa-solid fa-file-powerpoint"></i> Import PPTX
+                    </button>
+                </div>
                 <div class="grid grid-cols-3 gap-1.5">
                     <button onclick="addNewSlide('content')" class="py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1">
                         <i class="fa-solid fa-file-lines"></i> Slide
@@ -154,6 +160,18 @@
                 <!-- Live Preview Canvas -->
                 <div id="editor-canvas" class="slide-canvas rounded-2xl p-6 lg:p-10 flex flex-col justify-between relative overflow-hidden transition-all duration-300">
                     <!-- Dynamic Slide Preview -->
+                </div>
+
+                <!-- Quick 1-Click Convert / Insert Interactive Activity Bar (Great after PPTX Import!) -->
+                <div class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-slate-600"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Insert Interactive Slide:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="convertOrInsertInteractive('quiz')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-[11px] font-extrabold transition-all">+ Quiz Question</button>
+                        <button onclick="convertOrInsertInteractive('poll')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-[11px] font-extrabold transition-all">+ Live Poll</button>
+                        <button onclick="convertOrInsertInteractive('wordcloud')" class="px-2.5 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg text-[11px] font-extrabold transition-all">+ Word Cloud</button>
+                        <button onclick="convertOrInsertInteractive('open')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[11px] font-extrabold transition-all">+ Open Question</button>
+                        <button onclick="convertOrInsertInteractive('drawing')" class="px-2.5 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 rounded-lg text-[11px] font-extrabold transition-all">+ Drawing Board</button>
+                    </div>
                 </div>
 
                 <!-- Slide Properties Editor -->
@@ -841,6 +859,65 @@ function doGet(e) {
     </div>
 
 
+
+    <!-- ==================== MODAL: PPTX UPLOAD & INTERACTIVE CONVERTER ==================== -->
+    <div id="modal-pptx" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-sm">
+                        <i class="fa-solid fa-file-powerpoint"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-800">PowerPoint (.pptx) Upload කරන්න</h3>
+                        <p class="text-xs text-slate-500">ඔබේ PPTX ගොනුව Interactive Presentation එකක් බවට පත් කරන්න</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-pptx')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Drag & Drop / File Picker Zone -->
+                <label for="pptx-file-input" id="pptx-drop-zone" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-orange-300 rounded-2xl bg-orange-50/50 hover:bg-orange-50 cursor-pointer transition-all p-4 text-center">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-orange-500 mb-2"></i>
+                    <p class="text-sm font-extrabold text-slate-700" id="pptx-file-label">PowerPoint (.pptx) ගොනුව තෝරන්න හෝ මෙතැනට ඇද දමන්න</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Supports standard .pptx presentation files</p>
+                    <input id="pptx-file-input" type="file" accept=".pptx" class="hidden" onchange="handlePptxFileSelect(event)">
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Import Mode (ඇතුළත් කරන ආකාරය)</label>
+                        <select id="pptx-import-mode" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
+                            <option value="replace">🔄 Replace Current Lesson (නව පාඩමක් ලෙස)</option>
+                            <option value="append">➕ Append to Current Slides (දැනට ඇති පාඩමට)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">Auto-Add Interactive Activities</label>
+                        <select id="pptx-auto-interactive" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
+                            <option value="yes" selected>✨ Yes (Slides අතරට Quiz/Poll එක් කරන්න)</option>
+                            <option value="no">📄 No (Content Slides පමණක් ගන්න)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-100 text-xs text-slate-600 space-y-1">
+                    <p class="font-extrabold text-indigo-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> උපදෙස් (How it works):</p>
+                    <p>• ඔබේ PPTX ගොනුවේ ඇති සියලුම Slides, මාතෘකා, කරුණු සහ පින්තූර ස්වයංක්‍රීයව පද්ධතියට ලබා ගනී.</p>
+                    <p>• ඉන්පසු Studio හරහා ඕනෑම Slide එකක <strong>Activity Type</strong> එක (Quiz, Poll, Word Cloud, Drawing) වෙනස් කර සිසුන් සමඟ සජීවීව පාඩම කළ හැක!</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeModal('modal-pptx')" class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+                <button onclick="processPptxUpload()" id="btn-process-pptx" class="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-xl text-xs font-extrabold shadow-md hover:shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-file-import"></i> Import & Convert PPTX
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-white border-t border-slate-200 py-3.5 px-6 text-center text-xs sm:text-sm font-semibold text-slate-500 mt-auto">
         <p>&copy; 2026 <span class="text-slate-300 mx-1.5">|</span> <span class="text-slate-700 font-bold">Kelum Konara</span> <span class="text-slate-300 mx-1.5">|</span> <span class="font-extrabold text-slate-800">Smart<span class="text-emerald-600">Soft</span></span></p>
@@ -1266,6 +1343,229 @@ function doGet(e) {
             localStorage.setItem('curilearn_pro_lesson', JSON.stringify({
                 pin: state.pin, title: state.title, slides: state.slides
             }));
+        }
+
+
+        // ==================== PPTX FILE UPLOAD & PARSER ====================
+        let selectedPptxFile = null;
+
+        function openPptxUploadModal() {
+            selectedPptxFile = null;
+            document.getElementById('pptx-file-input').value = '';
+            document.getElementById('pptx-file-label').innerText = 'PowerPoint (.pptx) ගොනුව තෝරන්න හෝ මෙතැනට ඇද දමන්න';
+            document.getElementById('modal-pptx').classList.remove('hidden');
+        }
+
+        function handlePptxFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedPptxFile = file;
+                document.getElementById('pptx-file-label').innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i> ${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>`;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const dz = document.getElementById('pptx-drop-zone');
+            if (dz) {
+                dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-orange-500', 'bg-orange-100/60'); });
+                dz.addEventListener('dragleave', () => { dz.classList.remove('border-orange-500', 'bg-orange-100/60'); });
+                dz.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dz.classList.remove('border-orange-500', 'bg-orange-100/60');
+                    const file = e.dataTransfer.files[0];
+                    if (file && file.name.toLowerCase().endsWith('.pptx')) {
+                        selectedPptxFile = file;
+                        document.getElementById('pptx-file-label').innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i> ${file.name}</span>`;
+                    } else {
+                        showToast('කරුණාකර .pptx ගොනුවක් පමණක් තෝරන්න!');
+                    }
+                });
+            }
+        });
+
+        async function processPptxUpload() {
+            if (!selectedPptxFile) {
+                showToast('කරුණාකර පළමුව .pptx ගොනුවක් තෝරන්න!');
+                return;
+            }
+
+            const btn = document.getElementById('btn-process-pptx');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Reading PPTX...';
+            btn.disabled = true;
+
+            try {
+                const arrayBuffer = await selectedPptxFile.arrayBuffer();
+                const zip = await JSZip.loadAsync(arrayBuffer);
+
+                const slideFiles = Object.keys(zip.files)
+                    .filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name))
+                    .sort((a, b) => {
+                        const numA = parseInt(a.match(/slide(\d+)\.xml/)[1], 10);
+                        const numB = parseInt(b.match(/slide(\d+)\.xml/)[1], 10);
+                        return numA - numB;
+                    });
+
+                if (slideFiles.length === 0) {
+                    throw new Error('No slides found inside this PPTX file.');
+                }
+
+                const themes = ['purple', 'light', 'blue', 'light', 'emerald', 'light', 'dark'];
+                const parsedSlides = [];
+
+                for (let i = 0; i < slideFiles.length; i++) {
+                    const slidePath = slideFiles[i];
+                    const slideNum = slidePath.match(/slide(\d+)\.xml/)[1];
+                    const xmlText = await zip.files[slidePath].async('text');
+                    const parser = new DOMParser();
+                    const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+
+                    const paragraphs = Array.from(xmlDoc.getElementsByTagName('a:p'));
+                    const lines = [];
+                    paragraphs.forEach(p => {
+                        const tNodes = Array.from(p.getElementsByTagName('a:t'));
+                        const lineText = tNodes.map(t => t.textContent).join('').trim();
+                        if (lineText) lines.push(lineText);
+                    });
+
+                    let embeddedImageUrl = '';
+                    const relsPath = `ppt/slides/_rels/slide${slideNum}.xml.rels`;
+                    if (zip.files[relsPath]) {
+                        const relsXml = await zip.files[relsPath].async('text');
+                        const relsDoc = parser.parseFromString(relsXml, 'application/xml');
+                        const rels = Array.from(relsDoc.getElementsByTagName('Relationship'));
+                        const imgRel = rels.find(r => (r.getAttribute('Type') || '').includes('/image'));
+                        if (imgRel) {
+                            let target = imgRel.getAttribute('Target') || '';
+                            target = target.replace('../', 'ppt/');
+                            if (zip.files[target]) {
+                                const ext = target.split('.').pop().toLowerCase();
+                                const mime = ext === 'png' ? 'image/png' : (ext === 'gif' ? 'image/gif' : 'image/jpeg');
+                                const base64Data = await zip.files[target].async('base64');
+                                embeddedImageUrl = await compressBase64Image(`data:${mime};base64,${base64Data}`);
+                            }
+                        }
+                    }
+
+                    const slideTitle = lines.length > 0 ? lines[0] : `Slide ${i + 1}`;
+                    const slideBody = lines.length > 1 ? lines.slice(1).join(' • ') : 'Presentation Slide';
+
+                    parsedSlides.push({
+                        id: Date.now() + i * 10,
+                        type: 'content',
+                        theme: i === 0 ? 'purple' : themes[i % themes.length],
+                        timer: 0,
+                        title: slideTitle,
+                        body: slideBody,
+                        imageUrl: embeddedImageUrl,
+                        options: [],
+                        correctAnswer: ''
+                    });
+                }
+
+                const autoInteractive = document.getElementById('pptx-auto-interactive').value === 'yes';
+                let finalSlides = [];
+                parsedSlides.forEach((s, idx) => {
+                    finalSlides.push(s);
+                    if (autoInteractive && (idx + 1) % 2 === 0 && idx < parsedSlides.length - 1) {
+                        finalSlides.push({
+                            id: Date.now() + idx * 10 + 5,
+                            type: 'quiz',
+                            theme: 'light',
+                            timer: 30,
+                            title: `දැනුම පරීක්ෂාව: ${s.title.substring(0, 45)}`,
+                            body: 'මෙතෙක් ඉගෙන ගත් කරුණු අනුව නිවැරදි පිළිතුර තෝරන්න:',
+                            imageUrl: '',
+                            options: ['ප්‍රකාශය නිවැරදිය (True)', 'ප්‍රකාශය වැරදිය (False)', 'තවදුරටත් පැහැදිලි කරන්න'],
+                            correctAnswer: 'ප්‍රකාශය නිවැරදිය (True)'
+                        });
+                    }
+                });
+
+                if (autoInteractive && finalSlides.length > 0) {
+                    finalSlides.push({
+                        id: Date.now() + 999,
+                        type: 'wordcloud',
+                        theme: 'blue',
+                        timer: 30,
+                        title: 'අද පාඩමෙන් ඔබ ඉගෙන ගත් ප්‍රධාන වචන මොනවාද?',
+                        body: 'කෙටි වචන 1-2ක් ඇතුළත් කරන්න:',
+                        imageUrl: '',
+                        options: [],
+                        correctAnswer: ''
+                    });
+                }
+
+                const importMode = document.getElementById('pptx-import-mode').value;
+                const cleanFileName = selectedPptxFile.name.replace(/\.pptx$/i, '');
+
+                if (importMode === 'replace') {
+                    state.title = cleanFileName;
+                    state.slides = finalSlides;
+                    state.responses = [];
+                    state.onlineStudents = [];
+                    regeneratePin();
+                    document.getElementById('lesson-title-input').value = state.title;
+                    loadSlideIntoEditor(0);
+                } else {
+                    const startIdx = state.slides.length;
+                    state.slides = state.slides.concat(finalSlides);
+                    loadSlideIntoEditor(startIdx);
+                }
+
+                saveLocalState();
+                closeModal('modal-pptx');
+                showToast(`PPTX Slides ${parsedSlides.length} ක් සාර්ථකව ඇතුළත් විය! 🎉`);
+            } catch (err) {
+                console.error(err);
+                showToast('PPTX ගොනුව කියවීමේ දෝෂයකි. වලංගු .pptx ගොනුවක් දැයි පරීක්ෂා කරන්න.');
+            } finally {
+                btn.innerHTML = '<i class="fa-solid fa-file-import"></i> Import & Convert PPTX';
+                btn.disabled = false;
+            }
+        }
+
+        function compressBase64Image(dataUrl) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 360;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.65));
+                };
+                img.onerror = () => resolve('');
+                img.src = dataUrl;
+            });
+        }
+
+        function convertOrInsertInteractive(type) {
+            const titles = {
+                quiz: 'නව ප්‍රශ්නයක් (Quiz Question)',
+                poll: 'ඔබේ අදහස කුමක්ද? (Live Poll)',
+                wordcloud: 'මෙම මාතෘකාව ගැන ඔබට මතක් වන වචන මොනවාද?',
+                open: 'ඔබේ පිළිතුර කෙටියෙන් පැහැදිලි කරන්න:',
+                drawing: 'පහත පුවරුවේ ඔබේ රූප සටහන අඳින්න 🎨'
+            };
+            const newSlide = {
+                id: Date.now(),
+                type: type,
+                theme: type === 'wordcloud' ? 'blue' : 'light',
+                timer: 30,
+                title: titles[type] || 'Interactive Question',
+                body: 'ඔබේ පිළිතුර පහතින් යොමු කරන්න:',
+                imageUrl: '',
+                options: ['poll', 'quiz'].includes(type) ? ['පිළිතුර A', 'පිළිතුර B', 'පිළිතුර C', 'පිළිතුර D'] : [],
+                correctAnswer: type === 'quiz' ? 'පිළිතුර A' : ''
+            };
+            const insertPos = state.currentSlideIndex + 1;
+            state.slides.splice(insertPos, 0, newSlide);
+            loadSlideIntoEditor(insertPos);
+            saveLocalState();
+            showToast(`Slide ${insertPos + 1} ලෙස Interactive ${type.toUpperCase()} එක් විය!`);
         }
 
         // ==================== AI FULL LESSON GENERATOR ====================
@@ -1851,11 +2151,12 @@ ${subtopics ? 'Focus: ' + subtopics : ''}`, imageUrl: wiki?.image || '', options
             document.getElementById('student-ai-feedback-box').classList.add('hidden');
 
             if (slide.type === 'content') {
-                inputArea.innerHTML = `<div class="p-6 bg-indigo-50 rounded-2xl text-center space-y-2">
-                    <i class="fa-solid fa-tv text-2xl text-indigo-600"></i>
-                    <p class="text-sm font-extrabold text-slate-700">ගුරුවරයාගේ තිරය දෙස බලන්න</p>
-                    <p class="text-xs text-slate-500">ගුරුවරයා ඊළඟ Slide එකට මාරු වූ විට ඔබේ තිරයද ස්වයංක්‍රීයව මාරු වේ</p>
-                </div>`;
+                inputArea.innerHTML = `
+                    ${slide.imageUrl ? `<img src="${slide.imageUrl}" class="w-full max-h-48 object-contain rounded-2xl border border-slate-200 bg-slate-50 p-1" alt="Slide Visual">` : ''}
+                    <div class="p-4 bg-indigo-50/80 border border-indigo-100 rounded-2xl text-center space-y-1.5">
+                        <p class="text-xs font-extrabold text-indigo-700"><i class="fa-solid fa-tv mr-1"></i> ගුරුවරයාගේ තිරය දෙස බලන්න</p>
+                        <p class="text-[11px] text-slate-500">ඊළඟ ක්‍රියාකාරකම (Quiz / Poll) පැමිණි විට මෙම තිරය ස්වයංක්‍රීයව යාවත්කාලීන වේ</p>
+                    </div>`;
             } else if (slide.type === 'poll' || slide.type === 'quiz') {
                 inputArea.innerHTML = (slide.options || []).map((opt, idx) => `
                     <button onclick="submitStudentAnswer('${opt.replace(/'/g, "\'")}')" class="w-full p-3.5 text-left rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm text-slate-700 transition-all flex items-center gap-3">

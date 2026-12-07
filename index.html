@@ -288,6 +288,15 @@
             </div>
         </div>
 
+        <!-- Live Screen Share Banner (Shown when teacher shares screen) -->
+        <div id="presenter-screenshare-banner" class="hidden max-w-5xl mx-auto w-full mt-2 bg-rose-600/20 border border-rose-500/50 px-4 py-2 rounded-xl flex items-center justify-between text-xs z-10">
+            <div class="flex items-center gap-2 text-rose-200 font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                <span>Live Screen Sharing Active — සිසුන්ගේ දුරකථන/පරිගණක වලට ඔබේ තිරය සජීවීව පෙනේ!</span>
+            </div>
+            <button type="button" onclick="stopTeacherScreenShare()" class="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white rounded-lg font-extrabold">Stop Sharing</button>
+        </div>
+
         <div class="flex-1 flex items-center justify-center my-4 z-10">
             <div id="present-canvas" class="w-full max-w-5xl slide-canvas rounded-3xl p-8 lg:p-12 text-slate-800 flex flex-col justify-between relative overflow-hidden"></div>
         </div>
@@ -299,6 +308,9 @@
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="present-slide-indicator" class="font-extrabold text-xs sm:text-sm text-slate-300 px-2">Slide 1 / 5</span>
+                <button type="button" onclick="toggleTeacherScreenShare()" id="btn-share-screen" class="px-3 py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 rounded-lg text-xs font-bold flex items-center gap-1.5" title="Share Your Screen Live to All Connected Students">
+                    <i class="fa-solid fa-display"></i> <span id="btn-share-screen-text">Share Screen to Students</span>
+                </button>
                 <button type="button" onclick="pickRandomStudent()" class="px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 rounded-lg text-xs font-bold">
                     🎲 Random Student
                 </button>
@@ -371,7 +383,7 @@
             </div>
         </div>
 
-        <div id="student-active-card" class="hidden bg-white w-full max-w-lg p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-100 space-y-5">
+        <div id="student-active-card" class="hidden bg-white w-full max-w-2xl p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-100 space-y-5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl bg-indigo-100 border-2 border-indigo-200 flex items-center justify-center text-2xl shadow-sm" id="student-avatar">🦊</div>
@@ -393,6 +405,19 @@
                         <i class="fa-solid fa-rotate mr-1"></i> Sync
                     </button>
                 </div>
+            </div>
+
+            <!-- Live Teacher Screen Share Viewer (Appears automatically when teacher shares screen) -->
+            <div id="student-live-screen-box" class="hidden bg-slate-900 rounded-2xl p-2.5 border-2 border-sky-500 shadow-lg space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-[11px] font-extrabold text-sky-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> LIVE TEACHER SCREEN
+                    </span>
+                    <button type="button" onclick="toggleStudentScreenZoom()" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded font-bold">
+                        <i class="fa-solid fa-expand mr-1"></i> Full View
+                    </button>
+                </div>
+                <img id="student-live-screen-img" src="" alt="Teacher Live Screen" class="w-full rounded-xl object-contain bg-black max-h-72 mx-auto">
             </div>
 
             <div>
@@ -772,7 +797,7 @@
                     </div>
                     <div>
                         <h3 class="font-extrabold text-lg text-slate-800">Google Sheets Cloud & GitHub Setup</h3>
-                        <p class="text-xs text-slate-500">Stores Real Names, Nicknames, Answers & Marks in Google Sheets</p>
+                        <p class="text-xs text-slate-500">Stores Real Names, Nicknames, Answers, Marks & Live Screen Share</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -832,6 +857,24 @@
     return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
   }
 
+  if (data.action === 'updateScreenShare') {
+    var sheet = ss.getSheetByName('ScreenShare') || ss.insertSheet('ScreenShare');
+    if (sheet.getLastRow() === 0) sheet.appendRow(['PIN', 'IsSharing', 'FrameData', 'UpdatedAt']);
+    var rows = sheet.getDataRange().getValues();
+    var updated = false;
+    for (var i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === String(data.pin)) {
+        sheet.getRange(i + 1, 1, 1, 4).setValues([[String(data.pin), data.isSharing ? 'TRUE' : 'FALSE', data.frame || '', new Date().getTime()]]);
+        updated = true;
+        break;
+      }
+    }
+    if (!updated) {
+      sheet.appendRow([String(data.pin), data.isSharing ? 'TRUE' : 'FALSE', data.frame || '', new Date().getTime()]);
+    }
+    return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
+  }
+
   if (data.action === 'joinStudent') {
     var sheet = ss.getSheetByName('Students') || ss.insertSheet('Students');
     if (sheet.getLastRow() === 0) sheet.appendRow(['Timestamp', 'PIN', 'RealName', 'Nickname', 'Avatar']);
@@ -865,6 +908,22 @@ function doGet(e) {
   }
 
   if (action === 'getLessonByPin') {
+    var screenData = { isSharing: false, frame: '' };
+    var scSheet = ss.getSheetByName('ScreenShare');
+    if (scSheet) {
+      var scRows = scSheet.getDataRange().getValues();
+      for (var k = scRows.length - 1; k >= 1; k--) {
+        if (String(scRows[k][0]) === pin) {
+          var isSh = String(scRows[k][1]) === 'TRUE';
+          var ageMs = new Date().getTime() - Number(scRows[k][3] || 0);
+          if (isSh && ageMs < 20000) {
+            screenData = { isSharing: true, frame: scRows[k][2] };
+          }
+          break;
+        }
+      }
+    }
+
     var lSheet = ss.getSheetByName('Lessons');
     if (lSheet) {
       var rows = lSheet.getDataRange().getValues();
@@ -872,7 +931,8 @@ function doGet(e) {
         if (String(rows[i][1]) === pin) {
           return ContentService.createTextOutput(JSON.stringify({
             status: 'success',
-            lesson: { pin: String(rows[i][1]), title: rows[i][2], slides: JSON.parse(rows[i][3]), activeSlide: Number(rows[i][4] || 0) }
+            lesson: { pin: String(rows[i][1]), title: rows[i][2], slides: JSON.parse(rows[i][3]), activeSlide: Number(rows[i][4] || 0) },
+            screenShare: screenData
           })).setMimeType(ContentService.MimeType.JSON);
         }
       }
@@ -1047,6 +1107,11 @@ function doGet(e) {
             timerInterval: null,
             timeLeft: 0,
             onlineStudents: [],
+            isScreenSharing: false,
+            screenStream: null,
+            screenVideoEl: null,
+            screenShareInterval: null,
+            latestSharedScreenFrame: '',
             slides: [
                 {
                     id: 1, type: 'content', theme: 'purple', timer: 0,
@@ -1091,6 +1156,190 @@ function doGet(e) {
                 return `${r.realName} (${r.nickname})`;
             }
             return r.nickname || r.realName || 'Student';
+        }
+
+        // ==================== LIVE SCREEN SHARE ENGINE ====================
+        async function toggleTeacherScreenShare() {
+            if (state.isScreenSharing) {
+                stopTeacherScreenShare();
+            } else {
+                await startTeacherScreenShare();
+            }
+        }
+
+        async function startTeacherScreenShare() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                return showToast('⚠️ ඔබේ Browser එක Screen Share සඳහා සහය නොදක්වයි (Chrome / Edge භාවිතා කරන්න).');
+            }
+            try {
+                const stream = await navigator.mediaDevices.getDisplayMedia({
+                    video: { cursor: 'always' },
+                    audio: false
+                });
+
+                state.screenStream = stream;
+                state.isScreenSharing = true;
+
+                const video = document.createElement('video');
+                video.srcObject = stream;
+                video.muted = true;
+                video.playsInline = true;
+                await video.play();
+                state.screenVideoEl = video;
+
+                // Update UI
+                const btn = document.getElementById('btn-share-screen');
+                const btnText = document.getElementById('btn-share-screen-text');
+                const banner = document.getElementById('presenter-screenshare-banner');
+                if (btn) btn.className = 'px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow animate-pulse';
+                if (btnText) btnText.innerText = 'Stop Screen Share';
+                if (banner) banner.classList.remove('hidden');
+
+                showToast('📺 Live Screen Share ආරම්භ විය! සිසුන්ගේ තිරයට සම්බන්ධ වෙමින් පවතී...');
+
+                // Stop automatically if user clicks browser's native "Stop sharing" button
+                stream.getVideoTracks()[0].onended = () => {
+                    stopTeacherScreenShare();
+                };
+
+                // Capture and broadcast compressed screen frames every 2.5 seconds
+                await broadcastScreenFrame();
+                clearInterval(state.screenShareInterval);
+                state.screenShareInterval = setInterval(broadcastScreenFrame, 2500);
+
+            } catch (err) {
+                console.warn('Screen share cancelled or blocked:', err);
+                showToast('Screen Share අවලංගු කරන ලදී.');
+            }
+        }
+
+        async function broadcastScreenFrame() {
+            if (!state.isScreenSharing || !state.screenVideoEl) return;
+            try {
+                const video = state.screenVideoEl;
+                if (video.videoWidth === 0 || video.videoHeight === 0) return;
+
+                const canvas = document.createElement('canvas');
+                const maxW = 720;
+                const scale = Math.min(1, maxW / video.videoWidth);
+                canvas.width = Math.round(video.videoWidth * scale);
+                canvas.height = Math.round(video.videoHeight * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                // Compress to stay safely under Google Sheets 50,000 char cell limit
+                let frameDataUrl = canvas.toDataURL('image/jpeg', 0.45);
+                if (frameDataUrl.length > 44000) {
+                    frameDataUrl = canvas.toDataURL('image/jpeg', 0.28);
+                }
+
+                state.latestSharedScreenFrame = frameDataUrl;
+                try {
+                    localStorage.setItem(`curilearn_screen_${state.pin}`, JSON.stringify({
+                        isSharing: true,
+                        frame: frameDataUrl,
+                        ts: Date.now()
+                    }));
+                } catch (e) {}
+
+                if (state.sheetsUrl) {
+                    await fetch(state.sheetsUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'updateScreenShare',
+                            pin: state.pin,
+                            isSharing: true,
+                            frame: frameDataUrl
+                        })
+                    });
+                }
+            } catch (e) {
+                console.error('Frame broadcast error:', e);
+            }
+        }
+
+        async function stopTeacherScreenShare() {
+            state.isScreenSharing = false;
+            clearInterval(state.screenShareInterval);
+
+            if (state.screenStream) {
+                state.screenStream.getTracks().forEach(track => track.stop());
+                state.screenStream = null;
+            }
+            if (state.screenVideoEl) {
+                state.screenVideoEl.srcObject = null;
+                state.screenVideoEl = null;
+            }
+            state.latestSharedScreenFrame = '';
+
+            const btn = document.getElementById('btn-share-screen');
+            const btnText = document.getElementById('btn-share-screen-text');
+            const banner = document.getElementById('presenter-screenshare-banner');
+            if (btn) btn.className = 'px-3 py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 rounded-lg text-xs font-bold flex items-center gap-1.5';
+            if (btnText) btnText.innerText = 'Share Screen to Students';
+            if (banner) banner.classList.add('hidden');
+
+            try {
+                localStorage.removeItem(`curilearn_screen_${state.pin}`);
+            } catch (e) {}
+
+            if (state.sheetsUrl) {
+                try {
+                    await fetch(state.sheetsUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'updateScreenShare',
+                            pin: state.pin,
+                            isSharing: false,
+                            frame: ''
+                        })
+                    });
+                } catch (e) {}
+            }
+            showToast('Screen Share නතර කරන ලදී.');
+        }
+
+        function updateStudentScreenViewer(screenData) {
+            const box = document.getElementById('student-live-screen-box');
+            const img = document.getElementById('student-live-screen-img');
+            if (!box || !img) return;
+
+            // Check same-browser local fallback if sheetsUrl not set
+            if (!screenData || !screenData.isSharing) {
+                try {
+                    const localRaw = localStorage.getItem(`curilearn_screen_${state.pin}`);
+                    if (localRaw) {
+                        const parsed = JSON.parse(localRaw);
+                        if (parsed.isSharing && parsed.frame && (Date.now() - parsed.ts < 15000)) {
+                            screenData = parsed;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (screenData && screenData.isSharing && screenData.frame) {
+                img.src = screenData.frame;
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+                img.src = '';
+            }
+        }
+
+        function toggleStudentScreenZoom() {
+            const img = document.getElementById('student-live-screen-img');
+            if (!img) return;
+            if (img.classList.contains('max-h-72')) {
+                img.classList.remove('max-h-72');
+                img.classList.add('max-h-[75vh]');
+            } else {
+                img.classList.remove('max-h-[75vh]');
+                img.classList.add('max-h-72');
+            }
         }
 
         // ==================== INITIALIZATION ====================
@@ -2123,7 +2372,10 @@ function doGet(e) {
         let drawingCanvas, drawingCtx, isDrawing = false;
 
         async function fetchLessonFromSheetsByPin(pin) {
-            if (!state.sheetsUrl) return false;
+            if (!state.sheetsUrl) {
+                updateStudentScreenViewer(null);
+                return false;
+            }
             try {
                 const res = await fetch(`${state.sheetsUrl}?action=getLessonByPin&pin=${pin}`);
                 const data = await res.json();
@@ -2131,6 +2383,7 @@ function doGet(e) {
                     state.title = data.lesson.title;
                     state.slides = data.lesson.slides;
                     state.currentSlideIndex = Number(data.lesson.activeSlide || 0);
+                    updateStudentScreenViewer(data.screenShare || null);
                     return true;
                 }
             } catch (e) { console.error(e); }
@@ -2194,12 +2447,12 @@ function doGet(e) {
 
         function startStudentLivePolling() {
             clearInterval(state.studentPollInterval);
-            if (!state.sheetsUrl) return;
-            state.studentPollInterval = setInterval(() => studentSyncSlide(false), 4500);
+            state.studentPollInterval = setInterval(() => studentSyncSlide(false), 3000);
         }
 
         async function studentSyncSlide(manual = false) {
             if (!state.sheetsUrl) {
+                updateStudentScreenViewer(null);
                 renderStudentSlide();
                 if (manual) showToast('Slide යාවත්කාලීන විය!');
                 return;

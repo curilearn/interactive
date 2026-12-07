@@ -130,15 +130,18 @@
                         <i class="fa-solid fa-file-powerpoint"></i> Import PPTX
                     </button>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" onclick="addNewSlide('content')" class="py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1">
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" onclick="addNewSlide('content')" class="py-1.5 px-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1">
                         <i class="fa-solid fa-file-lines"></i> Slide
                     </button>
-                    <button type="button" onclick="addNewSlide('quiz')" class="py-1.5 px-2 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1">
+                    <button type="button" onclick="addNewSlide('quiz')" class="py-1.5 px-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1">
                         <i class="fa-solid fa-trophy"></i> Quiz
                     </button>
-                    <button type="button" onclick="addNewSlide('wordcloud')" class="py-1.5 px-2 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1">
-                        <i class="fa-solid fa-cloud"></i> Cloud
+                    <button type="button" onclick="addNewSlide('drawing')" class="py-1.5 px-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-palette"></i> Draw
+                    </button>
+                    <button type="button" onclick="addNewSlide('pulse')" class="py-1.5 px-1.5 bg-violet-50 hover:bg-violet-100 text-violet-700 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-face-smile"></i> Pulse
                     </button>
                 </div>
             </div>
@@ -167,14 +170,18 @@
             <div class="w-full max-w-4xl space-y-5">
                 <div id="editor-canvas" class="slide-canvas rounded-2xl p-6 lg:p-10 flex flex-col justify-between relative overflow-hidden transition-all duration-300"></div>
 
+                <!-- 1-Click Interactive Activities Bar -->
                 <div class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-slate-600"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Insert Interactive Slide:</span>
+                    <span class="text-xs font-extrabold text-slate-600"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Insert Activity:</span>
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="convertOrInsertInteractive('quiz')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-[11px] font-extrabold transition-all">+ Quiz Question</button>
-                        <button type="button" onclick="convertOrInsertInteractive('poll')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-[11px] font-extrabold transition-all">+ Live Poll</button>
+                        <button type="button" onclick="convertOrInsertInteractive('quiz')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-[11px] font-extrabold transition-all">+ Quiz</button>
+                        <button type="button" onclick="convertOrInsertInteractive('poll')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-[11px] font-extrabold transition-all">+ Poll</button>
                         <button type="button" onclick="convertOrInsertInteractive('wordcloud')" class="px-2.5 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg text-[11px] font-extrabold transition-all">+ Word Cloud</button>
-                        <button type="button" onclick="convertOrInsertInteractive('open')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[11px] font-extrabold transition-all">+ Open Question</button>
-                        <button type="button" onclick="convertOrInsertInteractive('drawing')" class="px-2.5 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 rounded-lg text-[11px] font-extrabold transition-all">+ Drawing Board</button>
+                        <button type="button" onclick="convertOrInsertInteractive('drawing')" class="px-2.5 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 rounded-lg text-[11px] font-extrabold transition-all">+ Draw & Vote 🎨</button>
+                        <button type="button" onclick="convertOrInsertInteractive('pulse')" class="px-2.5 py-1.5 bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 rounded-lg text-[11px] font-extrabold transition-all">+ Emoji Check-in 😊</button>
+                        <button type="button" onclick="convertOrInsertInteractive('truefalse')" class="px-2.5 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 rounded-lg text-[11px] font-extrabold transition-all">+ True / False ⚡</button>
+                        <button type="button" onclick="convertOrInsertInteractive('matching')" class="px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 rounded-lg text-[11px] font-extrabold transition-all">+ Match Pairs 🔗</button>
+                        <button type="button" onclick="convertOrInsertInteractive('open')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[11px] font-extrabold transition-all">+ Open AI</button>
                     </div>
                 </div>
 
@@ -184,10 +191,13 @@
                         <select id="edit-slide-type" onchange="updateCurrentSlideField('type', this.value)" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
                             <option value="content">📄 Information Slide (තොරතුරු)</option>
                             <option value="quiz">🏆 Gamified Quiz (ලකුණු ලැබෙන ප්‍රශ්න)</option>
+                            <option value="truefalse">⚡ Speed True / False (හරි / වැරදි)</option>
+                            <option value="matching">🔗 Match the Pairs (යුගල ගැළපීම)</option>
+                            <option value="pulse">😊 Emoji Mood & Understanding Check</option>
                             <option value="poll">📊 Live Poll (ඡන්ද විමසීම)</option>
                             <option value="wordcloud">☁️ Word Cloud (වචන වළාව)</option>
+                            <option value="drawing">🎨 Drawing Board + Student Voting</option>
                             <option value="open">💬 Open Discussion + AI Feedback</option>
-                            <option value="drawing">🎨 Drawing Canvas (චිත්‍ර පුවරුව)</option>
                             <option value="brainstorm">💡 Categorized Brainstorm (අදහස් පුවරුව)</option>
                         </select>
                     </div>
@@ -288,7 +298,16 @@
             </div>
         </div>
 
-        <!-- Live Screen Share Banner (Shown when teacher shares screen) -->
+        <!-- Drawing Voting Mode Banner (Shown when teacher opens Student Voting on drawings) -->
+        <div id="presenter-drawing-vote-banner" class="hidden max-w-5xl mx-auto w-full mt-2 bg-pink-600/20 border border-pink-500/50 px-4 py-2 rounded-xl flex items-center justify-between text-xs z-10">
+            <div class="flex items-center gap-2 text-pink-200 font-bold">
+                <i class="fa-solid fa-heart text-pink-400 animate-bounce"></i>
+                <span>Drawing Voting Active — සිසුන්ගේ දුරකථන වලට සියලුම චිත්‍ර පෙනෙන අතර ඔවුන් හොඳම චිත්‍රයට Vote කරමින් සිටී!</span>
+            </div>
+            <button type="button" onclick="toggleDrawingVotingMode()" class="px-3 py-1 bg-pink-600 hover:bg-pink-500 text-white rounded-lg font-extrabold">Close Voting</button>
+        </div>
+
+        <!-- Live Screen Share Banner -->
         <div id="presenter-screenshare-banner" class="hidden max-w-5xl mx-auto w-full mt-2 bg-rose-600/20 border border-rose-500/50 px-4 py-2 rounded-xl flex items-center justify-between text-xs z-10">
             <div class="flex items-center gap-2 text-rose-200 font-bold">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
@@ -308,6 +327,9 @@
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="present-slide-indicator" class="font-extrabold text-xs sm:text-sm text-slate-300 px-2">Slide 1 / 5</span>
+                <button type="button" onclick="toggleDrawingVotingMode()" id="btn-toggle-drawing-vote" class="hidden px-3 py-1.5 bg-pink-600 hover:bg-pink-500 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-heart"></i> <span id="btn-drawing-vote-text">Start Student Voting on Drawings</span>
+                </button>
                 <button type="button" onclick="toggleTeacherScreenShare()" id="btn-share-screen" class="px-3 py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 rounded-lg text-xs font-bold flex items-center gap-1.5" title="Share Your Screen Live to All Connected Students">
                     <i class="fa-solid fa-display"></i> <span id="btn-share-screen-text">Share Screen to Students</span>
                 </button>
@@ -318,7 +340,7 @@
                     🎉 Celebrate
                 </button>
                 <button type="button" onclick="toggleSmartBoardFullscreen()" id="btn-smartboard-fs" class="px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold" title="Full Screen Mode for Smart Boards">
-                    <i class="fa-solid fa-expand mr-1"></i> Smart Board Fullscreen
+                    <i class="fa-solid fa-expand mr-1"></i> Fullscreen
                 </button>
             </div>
 
@@ -407,7 +429,7 @@
                 </div>
             </div>
 
-            <!-- Live Teacher Screen Share Viewer (Appears automatically when teacher shares screen) -->
+            <!-- Live Teacher Screen Share Viewer -->
             <div id="student-live-screen-box" class="hidden bg-slate-900 rounded-2xl p-2.5 border-2 border-sky-500 shadow-lg space-y-2">
                 <div class="flex items-center justify-between px-1">
                     <span class="text-[11px] font-extrabold text-sky-400 flex items-center gap-1.5">
@@ -430,6 +452,15 @@
             </div>
 
             <div id="student-input-area" class="space-y-3.5"></div>
+
+            <!-- Student Drawing Gallery Voting Area (Shown when Drawing Voting Mode is active) -->
+            <div id="student-drawing-vote-area" class="hidden space-y-3 pt-2 border-t border-slate-100">
+                <div class="bg-pink-50 border border-pink-200 p-3 rounded-2xl text-center">
+                    <p class="text-xs sm:text-sm font-extrabold text-pink-800"><i class="fa-solid fa-heart text-pink-600 mr-1"></i> පන්තියේ හොඳම චිත්‍රයට Vote (❤️) කරන්න!</p>
+                    <p class="text-[11px] text-pink-600">ඔබ කැමතිම චිත්‍රය තෝරා Vote බොත්තම ඔබන්න (ඔබේ චිත්‍රයට ඔබට Vote කළ නොහැක)</p>
+                </div>
+                <div id="student-drawings-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto custom-scrollbar pr-1"></div>
+            </div>
 
             <div id="student-submitted-msg" class="hidden p-5 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-3">
                 <div class="w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow">
@@ -498,7 +529,7 @@
             <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-emerald-50/50">
                 <div>
                     <h3 class="font-extrabold text-base text-slate-800"><i class="fa-solid fa-award text-emerald-600 mr-2"></i>සිසුන්ගේ මුළු ලකුණු සාරාංශය (Student Total Marks)</h3>
-                    <p class="text-[11px] text-slate-500">සෑම සිසුවෙකුගේම සැබෑ නමට අදාළව එකතු වූ මුළු ලකුණු මෙහි දැක්වේ</p>
+                    <p class="text-[11px] text-slate-500">සෑම සිසුවෙකුගේම සැබෑ නමට අදාළව එකතු වූ මුළු ලකුණු (Drawing Votes ලකුණු ද ඇතුළත්ව) මෙහි දැක්වේ</p>
                 </div>
             </div>
             <div class="overflow-x-auto">
@@ -797,7 +828,7 @@
                     </div>
                     <div>
                         <h3 class="font-extrabold text-lg text-slate-800">Google Sheets Cloud & GitHub Setup</h3>
-                        <p class="text-xs text-slate-500">Stores Real Names, Nicknames, Answers, Marks & Live Screen Share</p>
+                        <p class="text-xs text-slate-500">Stores Real Names, Nicknames, Answers, Drawing Votes, Marks & Live Screen Share</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -827,18 +858,18 @@
   
   if (data.action === 'saveLesson') {
     var sheet = ss.getSheetByName('Lessons') || ss.insertSheet('Lessons');
-    if (sheet.getLastRow() === 0) sheet.appendRow(['Timestamp', 'PIN', 'Title', 'SlidesJSON', 'ActiveSlide']);
+    if (sheet.getLastRow() === 0) sheet.appendRow(['Timestamp', 'PIN', 'Title', 'SlidesJSON', 'ActiveSlide', 'VotingSlide']);
     var rows = sheet.getDataRange().getValues();
     var updated = false;
     for (var i = 1; i < rows.length; i++) {
       if (String(rows[i][1]) === String(data.pin)) {
-        sheet.getRange(i + 1, 1, 1, 5).setValues([[new Date(), String(data.pin), data.title, JSON.stringify(data.slides), data.activeSlide || 0]]);
+        sheet.getRange(i + 1, 1, 1, 6).setValues([[new Date(), String(data.pin), data.title, JSON.stringify(data.slides), data.activeSlide || 0, data.votingSlide !== undefined ? data.votingSlide : -1]]);
         updated = true;
         break;
       }
     }
     if (!updated) {
-      sheet.appendRow([new Date(), String(data.pin), data.title, JSON.stringify(data.slides), data.activeSlide || 0]);
+      sheet.appendRow([new Date(), String(data.pin), data.title, JSON.stringify(data.slides), data.activeSlide || 0, data.votingSlide !== undefined ? data.votingSlide : -1]);
     }
     return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
   }
@@ -850,6 +881,7 @@
       for (var i = 1; i < rows.length; i++) {
         if (String(rows[i][1]) === String(data.pin)) {
           sheet.getRange(i + 1, 5).setValue(Number(data.activeSlide));
+          if (data.votingSlide !== undefined) sheet.getRange(i + 1, 6).setValue(Number(data.votingSlide));
           break;
         }
       }
@@ -888,6 +920,13 @@
     sheet.appendRow([new Date(), String(data.pin), data.slideIndex, data.realName, data.nickname, data.slideType, data.answer, data.points || 100]);
     return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
   }
+
+  if (data.action === 'voteDrawing') {
+    var sheet = ss.getSheetByName('DrawingVotes') || ss.insertSheet('DrawingVotes');
+    if (sheet.getLastRow() === 0) sheet.appendRow(['Timestamp', 'PIN', 'SlideIndex', 'VoterRealName', 'ArtistRealName', 'ArtistNickname']);
+    sheet.appendRow([new Date(), String(data.pin), data.slideIndex, data.voterRealName, data.artistRealName, data.artistNickname]);
+    return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
+  }
 }
 
 function doGet(e) {
@@ -924,15 +963,40 @@ function doGet(e) {
       }
     }
 
+    var drawings = [];
+    var rSheet = ss.getSheetByName('Responses');
+    if (rSheet) {
+      var rRows = rSheet.getDataRange().getValues();
+      for (var r = 1; r < rRows.length; r++) {
+        if (String(rRows[r][1]) === pin && String(rRows[r][5]) === 'drawing') {
+          drawings.push({ slideIndex: Number(rRows[r][2]), realName: rRows[r][3], nickname: rRows[r][4], image: rRows[r][6] });
+        }
+      }
+    }
+
+    var votes = [];
+    var vSheet = ss.getSheetByName('DrawingVotes');
+    if (vSheet) {
+      var vRows = vSheet.getDataRange().getValues();
+      for (var v = 1; v < vRows.length; v++) {
+        if (String(vRows[v][1]) === pin) {
+          votes.push({ slideIndex: Number(vRows[v][2]), voterRealName: vRows[v][3], artistRealName: vRows[v][4], artistNickname: vRows[v][5] });
+        }
+      }
+    }
+
     var lSheet = ss.getSheetByName('Lessons');
     if (lSheet) {
       var rows = lSheet.getDataRange().getValues();
       for (var i = rows.length - 1; i >= 1; i--) {
         if (String(rows[i][1]) === pin) {
+          var vSlide = rows[i][5] !== '' && rows[i][5] !== undefined ? Number(rows[i][5]) : -1;
           return ContentService.createTextOutput(JSON.stringify({
             status: 'success',
-            lesson: { pin: String(rows[i][1]), title: rows[i][2], slides: JSON.parse(rows[i][3]), activeSlide: Number(rows[i][4] || 0) },
-            screenShare: screenData
+            lesson: { pin: String(rows[i][1]), title: rows[i][2], slides: JSON.parse(rows[i][3]), activeSlide: Number(rows[i][4] || 0), votingSlide: vSlide },
+            screenShare: screenData,
+            drawings: drawings,
+            drawingVotes: votes
           })).setMimeType(ContentService.MimeType.JSON);
         }
       }
@@ -965,7 +1029,18 @@ function doGet(e) {
     }
   }
 
-  return ContentService.createTextOutput(JSON.stringify({status: 'success', responses: responses, students: students})).setMimeType(ContentService.MimeType.JSON);
+  var vSheet = ss.getSheetByName('DrawingVotes');
+  var votes = [];
+  if (vSheet) {
+    var vRows = vSheet.getDataRange().getValues();
+    for (var v = 1; v < vRows.length; v++) {
+      if (String(vRows[v][1]) === pin) {
+        votes.push({ slideIndex: Number(vRows[v][2]), voterRealName: vRows[v][3], artistRealName: vRows[v][4], artistNickname: vRows[v][5] });
+      }
+    }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({status: 'success', responses: responses, students: students, drawingVotes: votes})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
                 </div>
             </div>
@@ -1048,9 +1123,7 @@ function doGet(e) {
                     const swBlob = new Blob([swCode], { type: 'application/javascript' });
                     navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
                 }
-            } catch (err) {
-                console.warn('PWA setup skipped in preview environment:', err);
-            }
+            } catch (err) {}
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -1080,10 +1153,10 @@ function doGet(e) {
             const btn = document.getElementById('btn-smartboard-fs');
             if (!document.fullscreenElement) {
                 if (elem.requestFullscreen) elem.requestFullscreen().catch(() => {});
-                btn.innerHTML = '<i class="fa-solid fa-compress mr-1"></i> Exit Fullscreen';
+                btn.innerHTML = '<i class="fa-solid fa-compress mr-1"></i> Exit';
             } else {
                 if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-                btn.innerHTML = '<i class="fa-solid fa-expand mr-1"></i> Smart Board Fullscreen';
+                btn.innerHTML = '<i class="fa-solid fa-expand mr-1"></i> Fullscreen';
             }
         }
 
@@ -1099,6 +1172,10 @@ function doGet(e) {
             studentAvatar: '🦊',
             studentScore: 0,
             studentSubmittedSlides: {},
+            studentVotedDrawings: {}, // { slideIndex: artistKey }
+            drawingVotingSlide: -1,   // -1 means closed, >= 0 means active slide index
+            sharedDrawings: [],       // Drawings fetched for student gallery voting
+            drawingVotes: [],         // All votes [{slideIndex, voterRealName, artistRealName, artistNickname}]
             hideResults: false,
             showRealNamesOnStage: false,
             autoSyncEnabled: true,
@@ -1111,7 +1188,6 @@ function doGet(e) {
             screenStream: null,
             screenVideoEl: null,
             screenShareInterval: null,
-            latestSharedScreenFrame: '',
             slides: [
                 {
                     id: 1, type: 'content', theme: 'purple', timer: 0,
@@ -1120,7 +1196,13 @@ function doGet(e) {
                     imageUrl: '', options: [], correctAnswer: ''
                 },
                 {
-                    id: 2, type: 'quiz', theme: 'light', timer: 30,
+                    id: 2, type: 'pulse', theme: 'blue', timer: 20,
+                    title: 'අද පාඩමට ඔබ කොතරම් සූදානම්ද? (Mood Check-in)',
+                    body: 'ඔබට දැන් දැනෙන හැඟීම තෝරන්න:',
+                    imageUrl: '', options: [], correctAnswer: ''
+                },
+                {
+                    id: 3, type: 'quiz', theme: 'light', timer: 30,
                     title: 'සෞරග්‍රහ මණ්ඩලයේ විශාලතම ග්‍රහලෝකය කුමක්ද?',
                     body: 'නිවැරදි පිළිතුර තෝරා ලකුණු 200ක් දිනාගන්න!',
                     imageUrl: '',
@@ -1128,21 +1210,21 @@ function doGet(e) {
                     correctAnswer: 'බ්‍රහස්පති (Jupiter)'
                 },
                 {
-                    id: 3, type: 'wordcloud', theme: 'blue', timer: 30,
-                    title: 'අභ්‍යවකාශය ගැන සිතන විට ඔබට මතක් වන වචන මොනවාද?',
-                    body: 'කෙටි වචන 1-2ක් ඇතුළත් කරන්න:',
+                    id: 4, type: 'drawing', theme: 'emerald', timer: 60,
+                    title: 'ඔබ කැමතිම ග්‍රහලෝකය හෝ අභ්‍යවකාශ යානයක් අඳින්න 🎨',
+                    body: 'චිත්‍ර ඇඳ අවසන් වූ පසු සියලු දෙනාටම හොඳම චිත්‍රයට Vote කිරීමට අවස්ථාව ලැබේ!',
                     imageUrl: '', options: [], correctAnswer: ''
                 },
                 {
-                    id: 4, type: 'brainstorm', theme: 'emerald', timer: 45,
-                    title: 'ග්‍රහලෝක වර්ගීකරණය කරමු (Categorize Planets)',
-                    body: 'පාෂාණමය ග්‍රහලෝක සහ වායුමය ග්‍රහලෝක සඳහා උදාහරණ එක් කරන්න:',
+                    id: 5, type: 'matching', theme: 'amber', timer: 45,
+                    title: 'ග්‍රහලෝක සහ ඒවායේ විශේෂත්වය ගළපන්න (Match Pairs)',
+                    body: 'නිවැරදි යුගල තෝරන්න:',
                     imageUrl: '',
-                    options: ['පාෂාණමය (Rocky)', 'වායුමය (Gas Giants)'],
+                    options: ['අඟහරු (Mars) = රතු ග්‍රහලෝකය', 'සෙනසුරු (Saturn) = වළලු සහිත ග්‍රහලෝකය', 'බුධ (Mercury) = සූර්යයාට ආසන්නම ග්‍රහලෝකය'],
                     correctAnswer: ''
                 },
                 {
-                    id: 5, type: 'open', theme: 'dark', timer: 45,
+                    id: 6, type: 'open', theme: 'dark', timer: 45,
                     title: 'පෘථිවිය මත ජීවය පැවතීමට බලපාන ප්‍රධාන හේතු මොනවාද?',
                     body: 'ඔබේ පිළිතුර ලියන්න (AI Tutor මගින් ක්ෂණික ප්‍රතිපෝෂණ ලැබේ):',
                     imageUrl: '', options: [], correctAnswer: ''
@@ -1156,6 +1238,160 @@ function doGet(e) {
                 return `${r.realName} (${r.nickname})`;
             }
             return r.nickname || r.realName || 'Student';
+        }
+
+        // ==================== DRAWING VOTING ENGINE (TEACHER & STUDENT) ====================
+        function getDrawingVoteCount(slideIdx, artistKey) {
+            return state.drawingVotes.filter(v =>
+                Number(v.slideIndex) === Number(slideIdx) &&
+                ((v.artistRealName && v.artistRealName === artistKey) || (v.artistNickname && v.artistNickname === artistKey))
+            ).length;
+        }
+
+        async function toggleDrawingVotingMode() {
+            const isCurrentlyOpen = state.drawingVotingSlide === state.currentSlideIndex;
+            state.drawingVotingSlide = isCurrentlyOpen ? -1 : state.currentSlideIndex;
+
+            updateDrawingVoteUI();
+            renderPresentationSlide();
+
+            if (state.drawingVotingSlide >= 0) {
+                showToast('🗳️ Drawing Voting ආරම්භ විය! සිසුන්ට දැන් හොඳම චිත්‍රයට Vote කළ හැක!');
+            } else {
+                showToast('Drawing Voting අවසන් කරන ලදී.');
+            }
+
+            if (state.sheetsUrl) {
+                try {
+                    await fetch(state.sheetsUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'updateSlide',
+                            pin: state.pin,
+                            activeSlide: state.currentSlideIndex,
+                            votingSlide: state.drawingVotingSlide
+                        })
+                    });
+                } catch (e) {}
+            }
+        }
+
+        function updateDrawingVoteUI() {
+            const slide = state.slides[state.currentSlideIndex];
+            const btn = document.getElementById('btn-toggle-drawing-vote');
+            const btnText = document.getElementById('btn-drawing-vote-text');
+            const banner = document.getElementById('presenter-drawing-vote-banner');
+
+            if (!btn) return;
+            if (slide && slide.type === 'drawing') {
+                btn.classList.remove('hidden');
+                if (state.drawingVotingSlide === state.currentSlideIndex) {
+                    btn.className = 'px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow animate-pulse';
+                    btnText.innerText = 'Stop Student Voting';
+                    if (banner) banner.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3 py-1.5 bg-pink-600 hover:bg-pink-500 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow';
+                    btnText.innerText = 'Start Student Voting on Drawings';
+                    if (banner) banner.classList.add('hidden');
+                }
+            } else {
+                btn.classList.add('hidden');
+                if (banner) banner.classList.add('hidden');
+            }
+        }
+
+        function renderStudentDrawingGallery() {
+            const voteArea = document.getElementById('student-drawing-vote-area');
+            const gallery = document.getElementById('student-drawings-gallery');
+            if (!voteArea || !gallery) return;
+
+            const isVotingThisSlide = Number(state.drawingVotingSlide) === Number(state.currentSlideIndex);
+            if (!isVotingThisSlide) {
+                voteArea.classList.add('hidden');
+                return;
+            }
+
+            // Collect drawings from sharedDrawings (from sheet) or local responses
+            const drawingMap = new Map();
+            state.sharedDrawings.filter(d => Number(d.slideIndex) === Number(state.currentSlideIndex)).forEach(d => {
+                const key = d.realName || d.nickname;
+                drawingMap.set(key, { realName: d.realName, nickname: d.nickname, image: d.image });
+            });
+            state.responses.filter(r => r.slideType === 'drawing' && Number(r.slideIndex) === Number(state.currentSlideIndex)).forEach(r => {
+                const key = r.realName || r.nickname;
+                if (!drawingMap.has(key)) {
+                    drawingMap.set(key, { realName: r.realName, nickname: r.nickname, image: r.answer });
+                }
+            });
+
+            const items = Array.from(drawingMap.values());
+            voteArea.classList.remove('hidden');
+
+            if (items.length === 0) {
+                gallery.innerHTML = '<p class="col-span-full text-center text-xs text-slate-400 py-4">තවමත් චිත්‍ර ඉදිරිපත් කර නොමැත...</p>';
+                return;
+            }
+
+            const myVotedKey = state.studentVotedDrawings[state.currentSlideIndex] || '';
+
+            gallery.innerHTML = items.map(item => {
+                const artistKey = item.realName || item.nickname;
+                const isMyOwn = (item.realName && item.realName === state.studentRealName) || (item.nickname && item.nickname === state.studentNickname);
+                const votes = getDrawingVoteCount(state.currentSlideIndex, artistKey);
+                const isVotedByMe = myVotedKey === artistKey;
+
+                return `
+                    <div class="bg-slate-50 border-2 ${isVotedByMe ? 'border-pink-500 bg-pink-50/40' : 'border-slate-200'} rounded-2xl p-2.5 flex flex-col justify-between shadow-sm">
+                        <div class="bg-white rounded-xl border border-slate-100 overflow-hidden flex items-center justify-center h-36">
+                            <img src="${item.image}" class="max-h-full max-w-full object-contain" alt="Student Art">
+                        </div>
+                        <div class="flex items-center justify-between mt-2.5 pt-1.5 border-t border-slate-200/70">
+                            <span class="text-xs font-extrabold text-slate-700 truncate max-w-[120px]">${item.nickname || 'Artist'}</span>
+                            ${isMyOwn
+                                ? `<span class="px-2.5 py-1 bg-slate-200 text-slate-600 rounded-lg text-[10px] font-extrabold">Your Art (${votes} ❤️)</span>`
+                                : `<button type="button" onclick="castDrawingVote('${(item.realName || '').replace(/'/g, "\\'")}', '${(item.nickname || '').replace(/'/g, "\\'")}')" ${myVotedKey ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1 transition-all ${isVotedByMe ? 'bg-pink-600 text-white shadow' : (myVotedKey ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-pink-100 hover:bg-pink-600 text-pink-700 hover:text-white')}">
+                                    <i class="fa-solid fa-heart"></i> ${isVotedByMe ? 'Voted' : 'Vote'} (${votes})
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function castDrawingVote(artistRealName, artistNickname) {
+            if (state.studentVotedDrawings[state.currentSlideIndex]) {
+                return showToast('ඔබ දැනටමත් මෙම වටය සඳහා Vote කර ඇත!');
+            }
+            const artistKey = artistRealName || artistNickname;
+            state.studentVotedDrawings[state.currentSlideIndex] = artistKey;
+
+            const votePayload = {
+                action: 'voteDrawing',
+                pin: state.pin,
+                slideIndex: state.currentSlideIndex,
+                voterRealName: state.studentRealName,
+                artistRealName: artistRealName,
+                artistNickname: artistNickname
+            };
+
+            state.drawingVotes.push(votePayload);
+            triggerConfetti();
+            renderStudentDrawingGallery();
+            showToast(`❤️ ${artistNickname} ගේ චිත්‍රයට ඔබේ Vote එක ලබා දුන්නා!`);
+
+            if (state.sheetsUrl) {
+                try {
+                    await fetch(state.sheetsUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(votePayload)
+                    });
+                } catch (e) {}
+            }
         }
 
         // ==================== LIVE SCREEN SHARE ENGINE ====================
@@ -1187,7 +1423,6 @@ function doGet(e) {
                 await video.play();
                 state.screenVideoEl = video;
 
-                // Update UI
                 const btn = document.getElementById('btn-share-screen');
                 const btnText = document.getElementById('btn-share-screen-text');
                 const banner = document.getElementById('presenter-screenshare-banner');
@@ -1197,18 +1432,14 @@ function doGet(e) {
 
                 showToast('📺 Live Screen Share ආරම්භ විය! සිසුන්ගේ තිරයට සම්බන්ධ වෙමින් පවතී...');
 
-                // Stop automatically if user clicks browser's native "Stop sharing" button
                 stream.getVideoTracks()[0].onended = () => {
                     stopTeacherScreenShare();
                 };
 
-                // Capture and broadcast compressed screen frames every 2.5 seconds
                 await broadcastScreenFrame();
                 clearInterval(state.screenShareInterval);
                 state.screenShareInterval = setInterval(broadcastScreenFrame, 2500);
-
             } catch (err) {
-                console.warn('Screen share cancelled or blocked:', err);
                 showToast('Screen Share අවලංගු කරන ලදී.');
             }
         }
@@ -1227,13 +1458,11 @@ function doGet(e) {
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-                // Compress to stay safely under Google Sheets 50,000 char cell limit
                 let frameDataUrl = canvas.toDataURL('image/jpeg', 0.45);
                 if (frameDataUrl.length > 44000) {
                     frameDataUrl = canvas.toDataURL('image/jpeg', 0.28);
                 }
 
-                state.latestSharedScreenFrame = frameDataUrl;
                 try {
                     localStorage.setItem(`curilearn_screen_${state.pin}`, JSON.stringify({
                         isSharing: true,
@@ -1255,9 +1484,7 @@ function doGet(e) {
                         })
                     });
                 }
-            } catch (e) {
-                console.error('Frame broadcast error:', e);
-            }
+            } catch (e) {}
         }
 
         async function stopTeacherScreenShare() {
@@ -1272,7 +1499,6 @@ function doGet(e) {
                 state.screenVideoEl.srcObject = null;
                 state.screenVideoEl = null;
             }
-            state.latestSharedScreenFrame = '';
 
             const btn = document.getElementById('btn-share-screen');
             const btnText = document.getElementById('btn-share-screen-text');
@@ -1281,9 +1507,7 @@ function doGet(e) {
             if (btnText) btnText.innerText = 'Share Screen to Students';
             if (banner) banner.classList.add('hidden');
 
-            try {
-                localStorage.removeItem(`curilearn_screen_${state.pin}`);
-            } catch (e) {}
+            try { localStorage.removeItem(`curilearn_screen_${state.pin}`); } catch (e) {}
 
             if (state.sheetsUrl) {
                 try {
@@ -1291,12 +1515,7 @@ function doGet(e) {
                         method: 'POST',
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            action: 'updateScreenShare',
-                            pin: state.pin,
-                            isSharing: false,
-                            frame: ''
-                        })
+                        body: JSON.stringify({ action: 'updateScreenShare', pin: state.pin, isSharing: false, frame: '' })
                     });
                 } catch (e) {}
             }
@@ -1308,7 +1527,6 @@ function doGet(e) {
             const img = document.getElementById('student-live-screen-img');
             if (!box || !img) return;
 
-            // Check same-browser local fallback if sheetsUrl not set
             if (!screenData || !screenData.isSharing) {
                 try {
                     const localRaw = localStorage.getItem(`curilearn_screen_${state.pin}`);
@@ -1502,6 +1720,9 @@ function doGet(e) {
             const badges = {
                 content: { icon: 'fa-file-lines', color: 'text-slate-500', label: 'Slide' },
                 quiz: { icon: 'fa-trophy', color: 'text-amber-500', label: 'Quiz' },
+                truefalse: { icon: 'fa-bolt', color: 'text-teal-600', label: 'T/F' },
+                matching: { icon: 'fa-link', color: 'text-orange-600', label: 'Match' },
+                pulse: { icon: 'fa-face-smile', color: 'text-violet-600', label: 'Pulse' },
                 poll: { icon: 'fa-square-poll-vertical', color: 'text-indigo-600', label: 'Poll' },
                 wordcloud: { icon: 'fa-cloud', color: 'text-sky-500', label: 'Cloud' },
                 open: { icon: 'fa-comments', color: 'text-emerald-600', label: 'Open AI' },
@@ -1546,12 +1767,18 @@ function doGet(e) {
             const optBox = document.getElementById('edit-options-container');
             const correctBox = document.getElementById('correct-answer-box');
 
-            if (['poll', 'quiz', 'brainstorm'].includes(slide.type)) {
+            if (['poll', 'quiz', 'brainstorm', 'truefalse', 'matching'].includes(slide.type)) {
                 optBox.classList.remove('hidden');
                 document.getElementById('edit-slide-options').value = (slide.options || []).join(', ');
-                document.getElementById('options-label').innerText = slide.type === 'brainstorm' ? 'Categories / Columns (කොමාවෙන් වෙන් කරන්න)' : 'Options (කොමාවෙන් වෙන් කරන්න)';
+                if (slide.type === 'brainstorm') {
+                    document.getElementById('options-label').innerText = 'Categories / Columns (කොමාවෙන් වෙන් කරන්න)';
+                } else if (slide.type === 'matching') {
+                    document.getElementById('options-label').innerText = 'Pairs (උදා: A = B, C = D ලෙස කොමාවෙන් වෙන් කරන්න)';
+                } else {
+                    document.getElementById('options-label').innerText = 'Options (කොමාවෙන් වෙන් කරන්න)';
+                }
 
-                if (slide.type === 'quiz') {
+                if (['quiz', 'truefalse'].includes(slide.type)) {
                     correctBox.classList.remove('hidden');
                     const sel = document.getElementById('edit-correct-answer');
                     sel.innerHTML = (slide.options || []).map(o => `<option value="${o}" ${o === slide.correctAnswer ? 'selected' : ''}>${o}</option>`).join('');
@@ -1572,10 +1799,10 @@ function doGet(e) {
             canvas.className = `slide-canvas rounded-2xl p-6 lg:p-10 flex flex-col justify-between relative overflow-hidden transition-all duration-300 ${slide.theme !== 'light' ? 'theme-' + slide.theme : 'bg-white text-slate-800'}`;
 
             let extraPreview = '';
-            if (slide.type === 'poll' || slide.type === 'quiz') {
+            if (['poll', 'quiz', 'truefalse'].includes(slide.type)) {
                 extraPreview = `<div class="grid grid-cols-2 gap-2.5 mt-4">` +
                     (slide.options || []).map((opt, i) => {
-                        const isCorrect = slide.type === 'quiz' && opt === slide.correctAnswer;
+                        const isCorrect = ['quiz', 'truefalse'].includes(slide.type) && opt === slide.correctAnswer;
                         return `<div class="p-3 rounded-xl border ${isCorrect ? 'border-emerald-400 bg-emerald-500/20' : (slide.theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-white/15 border-white/20')} font-bold text-xs sm:text-sm flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
                                 <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">${String.fromCharCode(65+i)}</span>
@@ -1584,6 +1811,20 @@ function doGet(e) {
                             ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : ''}
                         </div>`;
                     }).join('') + `</div>`;
+            } else if (slide.type === 'matching') {
+                extraPreview = `<div class="space-y-2 mt-4">` +
+                    (slide.options || []).map(pair => {
+                        const parts = pair.split('=');
+                        return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ${slide.theme === 'light' ? 'bg-slate-50 border border-slate-200' : 'bg-white/15 border border-white/20'} text-xs font-bold">
+                            <span>${(parts[0] || '').trim()}</span>
+                            <i class="fa-solid fa-arrows-left-right text-amber-400"></i>
+                            <span>${(parts[1] || '').trim()}</span>
+                        </div>`;
+                    }).join('') + `</div>`;
+            } else if (slide.type === 'pulse') {
+                extraPreview = `<div class="flex justify-around items-center mt-5 p-4 rounded-2xl ${slide.theme === 'light' ? 'bg-slate-50' : 'bg-white/10'} text-3xl">
+                    <span>🤩</span><span>🙂</span><span>🤔</span><span>😵‍💫</span>
+                </div>`;
             } else if (slide.type === 'brainstorm') {
                 extraPreview = `<div class="grid grid-cols-2 gap-3 mt-4">` +
                     (slide.options || ['Column 1', 'Column 2']).map(cat => `
@@ -1596,7 +1837,7 @@ function doGet(e) {
                 const labels = {
                     wordcloud: 'Live Interactive Word Cloud (වචන වළාව)',
                     open: 'Open Discussion with AI Tutor Auto-Feedback',
-                    drawing: 'Live Student Drawing Canvas Board'
+                    drawing: '🎨 Live Drawing Canvas + Student Gallery Voting'
                 };
                 extraPreview = `<div class="mt-4 p-5 rounded-2xl border-2 border-dashed ${slide.theme === 'light' ? 'border-slate-300 bg-slate-50' : 'border-white/30 bg-white/10'} text-center">
                     <p class="text-xs sm:text-sm font-bold opacity-85">${labels[slide.type]}</p>
@@ -1632,6 +1873,11 @@ function doGet(e) {
                 if (['poll', 'quiz'].includes(value) && state.slides[state.currentSlideIndex].options.length === 0) {
                     state.slides[state.currentSlideIndex].options = ['පිළිතුර A', 'පිළිතුර B', 'පිළිතුර C', 'පිළිතුර D'];
                     state.slides[state.currentSlideIndex].correctAnswer = 'පිළිතුර A';
+                } else if (value === 'truefalse') {
+                    state.slides[state.currentSlideIndex].options = ['නිවැරදියි (True)', 'වැරදියි (False)'];
+                    state.slides[state.currentSlideIndex].correctAnswer = 'නිවැරදියි (True)';
+                } else if (value === 'matching' && state.slides[state.currentSlideIndex].options.length === 0) {
+                    state.slides[state.currentSlideIndex].options = ['කොටස 1 = පිළිතුර 1', 'කොටස 2 = පිළිතුර 2', 'කොටස 3 = පිළිතුර 3'];
                 } else if (value === 'brainstorm' && state.slides[state.currentSlideIndex].options.length === 0) {
                     state.slides[state.currentSlideIndex].options = ['වාසි (Pros)', 'අවාසි (Cons)'];
                 }
@@ -1646,7 +1892,7 @@ function doGet(e) {
         function updatePollOptions(val) {
             const opts = val.split(',').map(s => s.trim()).filter(Boolean);
             state.slides[state.currentSlideIndex].options = opts;
-            if (state.slides[state.currentSlideIndex].type === 'quiz') {
+            if (['quiz', 'truefalse'].includes(state.slides[state.currentSlideIndex].type)) {
                 const sel = document.getElementById('edit-correct-answer');
                 sel.innerHTML = opts.map(o => `<option value="${o}">${o}</option>`).join('');
                 if (!opts.includes(state.slides[state.currentSlideIndex].correctAnswer)) {
@@ -1673,15 +1919,25 @@ function doGet(e) {
         }
 
         function addNewSlide(type) {
+            const defaults = {
+                content: { title: 'නව මාතෘකාවක්', body: 'විස්තරය මෙහි ඇතුළත් කරන්න...', options: [], correct: '' },
+                quiz: { title: 'නව ප්‍රශ්නයක් (Quiz Question)', body: 'නිවැරදි පිළිතුර තෝරන්න:', options: ['පිළිතුර 1', 'පිළිතුර 2', 'පිළිතුර 3', 'පිළිතුර 4'], correct: 'පිළිතුර 1' },
+                wordcloud: { title: 'ඔබට මතක් වන වචන මොනවාද?', body: 'වචන 1-2ක් ඇතුළත් කරන්න:', options: [], correct: '' },
+                drawing: { title: 'චිත්‍ර පුවරුව (Draw & Vote 🎨)', body: 'චිත්‍ර ඇඳ අවසන් වූ පසු හොඳම චිත්‍රයට Vote කරන්න!', options: [], correct: '' },
+                pulse: { title: 'පාඩම කොතරම් හොඳින් වැටහුණාද?', body: 'ඔබට දැනෙන Emoji එක තෝරන්න:', options: [], correct: '' },
+                truefalse: { title: 'මෙම ප්‍රකාශය නිවැරදිද? (True / False)', body: 'ඉක්මනින් පිළිතුර තෝරන්න:', options: ['නිවැරදියි (True)', 'වැරදියි (False)'], correct: 'නිවැරදියි (True)' },
+                matching: { title: 'නිවැරදි යුගල ගළපන්න (Match Pairs)', body: 'වම් පසට ගැළපෙන දකුණු පස පිළිතුර තෝරන්න:', options: ['කොටස A = පිළිතුර 1', 'කොටස B = පිළිතුර 2', 'කොටස C = පිළිතුර 3'], correct: '' }
+            };
+            const d = defaults[type] || defaults.content;
             const newSlide = {
                 id: Date.now(), type: type,
-                theme: type === 'content' ? 'purple' : 'light',
-                timer: type === 'content' ? 0 : 30,
-                title: type === 'quiz' ? 'නව ප්‍රශ්නයක් (Quiz Question)' : 'නව මාතෘකාවක්',
-                body: 'විස්තරය මෙහි ඇතුළත් කරන්න...',
+                theme: type === 'content' ? 'purple' : (type === 'pulse' ? 'blue' : 'light'),
+                timer: type === 'content' ? 0 : (type === 'drawing' ? 60 : 30),
+                title: d.title,
+                body: d.body,
                 imageUrl: '',
-                options: ['poll', 'quiz'].includes(type) ? ['පිළිතුර 1', 'පිළිතුර 2', 'පිළිතුර 3', 'පිළිතුර 4'] : [],
-                correctAnswer: type === 'quiz' ? 'පිළිතුර 1' : ''
+                options: d.options,
+                correctAnswer: d.correct
             };
             state.slides.push(newSlide);
             loadSlideIntoEditor(state.slides.length - 1);
@@ -1862,7 +2118,6 @@ function doGet(e) {
                 closeModal('modal-pptx');
                 showToast(`PPTX Slides ${parsedSlides.length} ක් සාර්ථකව ඇතුළත් විය! 🎉`);
             } catch (err) {
-                console.error(err);
                 showToast('PPTX ගොනුව කියවීමේ දෝෂයකි.');
             } finally {
                 btn.innerHTML = '<i class="fa-solid fa-file-import"></i> Import & Convert PPTX';
@@ -1894,18 +2149,27 @@ function doGet(e) {
                 poll: 'ඔබේ අදහස කුමක්ද? (Live Poll)',
                 wordcloud: 'මෙම මාතෘකාව ගැන ඔබට මතක් වන වචන මොනවාද?',
                 open: 'ඔබේ පිළිතුර කෙටියෙන් පැහැදිලි කරන්න:',
-                drawing: 'පහත පුවරුවේ ඔබේ රූප සටහන අඳින්න 🎨'
+                drawing: 'පහත පුවරුවේ ඔබේ චිත්‍රය අඳින්න 🎨 (Draw & Vote)',
+                pulse: 'මෙම කොටස ඔබට කොතරම් හොඳින් වැටහුණාද? 😊',
+                truefalse: 'මෙම ප්‍රකාශය නිවැරදිද? ⚡ (True / False)',
+                matching: 'නිවැරදි යුගල ගළපන්න 🔗 (Match Pairs)'
+            };
+            const opts = {
+                poll: ['පිළිතුර A', 'පිළිතුර B', 'පිළිතුර C', 'පිළිතුර D'],
+                quiz: ['පිළිතුර A', 'පිළිතුර B', 'පිළිතුර C', 'පිළිතුර D'],
+                truefalse: ['නිවැරදියි (True)', 'වැරදියි (False)'],
+                matching: ['කොටස A = පිළිතුර 1', 'කොටස B = පිළිතුර 2', 'කොටස C = පිළිතුර 3']
             };
             const newSlide = {
                 id: Date.now(),
                 type: type,
-                theme: type === 'wordcloud' ? 'blue' : 'light',
-                timer: 30,
+                theme: type === 'wordcloud' || type === 'pulse' ? 'blue' : 'light',
+                timer: type === 'drawing' ? 60 : 30,
                 title: titles[type] || 'Interactive Question',
-                body: 'ඔබේ පිළිතුර පහතින් යොමු කරන්න:',
+                body: type === 'drawing' ? 'චිත්‍ර ඇඳ අවසන් වූ පසු සියලු දෙනාටම හොඳම චිත්‍රයට Vote කළ හැක!' : 'ඔබේ පිළිතුර පහතින් යොමු කරන්න:',
                 imageUrl: '',
-                options: ['poll', 'quiz'].includes(type) ? ['පිළිතුර A', 'පිළිතුර B', 'පිළිතුර C', 'පිළිතුර D'] : [],
-                correctAnswer: type === 'quiz' ? 'පිළිතුර A' : ''
+                options: opts[type] || [],
+                correctAnswer: type === 'quiz' ? 'පිළිතුර A' : (type === 'truefalse' ? 'නිවැරදියි (True)' : '')
             };
             const insertPos = state.currentSlideIndex + 1;
             state.slides.splice(insertPos, 0, newSlide);
@@ -1930,10 +2194,7 @@ function doGet(e) {
                     const sumRes = await fetch(`https://${wikiLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle)}`);
                     const sumData = await sumRes.json();
                     if (sumData && sumData.extract) {
-                        return {
-                            extract: sumData.extract,
-                            image: sumData.thumbnail ? sumData.thumbnail.source : ''
-                        };
+                        return { extract: sumData.extract, image: sumData.thumbnail ? sumData.thumbnail.source : '' };
                     }
                 }
             } catch (e) {}
@@ -1963,15 +2224,15 @@ function doGet(e) {
             try {
                 if (state.geminiKey) {
                     const prompt = `You are an expert instructional designer creating an interactive Curipod-style classroom presentation on "${topic}"${subtopics ? ` focusing on: ${subtopics}` : ''} for ${grade} level students in ${lang === 'si' ? 'Sinhala (සිංහල)' : 'English'}.
-                    Generate exactly ${slideCount} engaging, educational, and factually accurate slides.
+                    Generate exactly ${slideCount} engaging, educational, and factually accurate slides. Include a mix of content, quiz, drawing, pulse, matching, or wordcloud.
                     Return ONLY a valid JSON array of ${slideCount} objects with these exact keys:
-                    - "type": one of ["content", "wordcloud", "quiz", "brainstorm", "open", "poll"]
+                    - "type": one of ["content", "wordcloud", "quiz", "truefalse", "matching", "pulse", "drawing", "brainstorm", "open", "poll"]
                     - "theme": one of ["purple", "blue", "light", "emerald", "amber", "rose", "dark"]
-                    - "timer": integer (0 for "content", 30 or 45 for interactive slides)
+                    - "timer": integer (0 for "content", 30 or 60 for interactive slides)
                     - "title": string
                     - "body": string
-                    - "options": array of strings (4 choices if quiz/poll, 2-3 categories if brainstorm, empty [] otherwise)
-                    - "correctAnswer": string (must match one exact string from "options" if type is "quiz", otherwise "")
+                    - "options": array of strings (4 choices if quiz/poll, 2 choices if truefalse, 3 "Left = Right" pairs if matching, empty [] otherwise)
+                    - "correctAnswer": string (must match one exact string from "options" if type is "quiz" or "truefalse", otherwise "")
                     Output ONLY raw JSON array without any markdown formatting or backticks.`;
 
                     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${state.geminiKey}`, {
@@ -2014,8 +2275,8 @@ function doGet(e) {
                             { type: 'wordcloud', theme: 'blue', timer: 30, title: `${topic} ගැන ඔබ දන්නා ප්‍රධාන වචන මොනවාද?`, body: 'ඔබට මතක් වන වචන 1-2ක් ඇතුළත් කරන්න:', imageUrl: '', options: [], correctAnswer: '' },
                             { type: 'content', theme: 'light', timer: 0, title: `${topic} යනු කුමක්ද? (හැඳින්වීම)`, body: mainSummary, imageUrl: wiki?.image || '', options: [], correctAnswer: '' },
                             { type: 'quiz', theme: 'amber', timer: 30, title: `${topic} පිළිබඳ දැනුම පරීක්ෂාව`, body: 'නිවැරදි පිළිතුර තෝරා ලකුණු 200ක් දිනාගන්න:', imageUrl: '', options: [`${topic} පිළිබඳ මූලික සංකල්පය නිවැරදිය`, 'ප්‍රායෝගික භාවිතයක් නොමැත', 'විද්‍යාත්මක පදනමක් නැත', 'ඉහත කිසිවක් නොවේ'], correctAnswer: `${topic} පිළිබඳ මූලික සංකල්පය නිවැරදිය` },
-                            { type: 'content', theme: 'emerald', timer: 0, title: `${topic} - වැදගත් කරුණු සහ විස්තර`, body: deepSummary, imageUrl: '', options: [], correctAnswer: '' },
-                            { type: 'brainstorm', theme: 'rose', timer: 45, title: `${topic} - වාසි සහ අභියෝග`, body: 'පහත තීරු දෙකට ඔබේ අදහස් එක් කරන්න:', imageUrl: '', options: ['ප්‍රධාන වාසි (Benefits)', 'අභියෝග (Challenges)'], correctAnswer: '' },
+                            { type: 'drawing', theme: 'emerald', timer: 60, title: `${topic} පිළිබඳ ඔබේ අදහස චිත්‍රයකට නගන්න 🎨`, body: 'චිත්‍ර ඇඳ අවසන් වූ පසු හොඳම චිත්‍රයට Vote කරන්න!', imageUrl: '', options: [], correctAnswer: '' },
+                            { type: 'content', theme: 'rose', timer: 0, title: `${topic} - වැදගත් කරුණු සහ විස්තර`, body: deepSummary, imageUrl: '', options: [], correctAnswer: '' },
                             { type: 'open', theme: 'dark', timer: 45, title: `${topic} පිළිබඳ ඔබේ සාරාංශ අදහස ලියන්න`, body: 'AI Tutor මගින් ඔබේ පිළිතුරට ක්ෂණික ඇගයීමක් ලැබෙනු ඇත:', imageUrl: '', options: [], correctAnswer: '' }
                         ];
                     } else {
@@ -2024,8 +2285,8 @@ function doGet(e) {
                             { type: 'wordcloud', theme: 'blue', timer: 30, title: `What words come to mind about "${topic}"?`, body: 'Submit 1-2 keywords:', imageUrl: '', options: [], correctAnswer: '' },
                             { type: 'content', theme: 'light', timer: 0, title: `Overview of ${topic}`, body: mainSummary, imageUrl: wiki?.image || '', options: [], correctAnswer: '' },
                             { type: 'quiz', theme: 'amber', timer: 30, title: `Knowledge Check: ${topic}`, body: 'Select the correct answer for 200 pts!', imageUrl: '', options: [`Core principle of ${topic}`, 'Unrelated hypothesis', 'Outdated concept', 'None of the above'], correctAnswer: `Core principle of ${topic}` },
-                            { type: 'content', theme: 'emerald', timer: 0, title: `Key Concepts & Applications`, body: deepSummary, imageUrl: '', options: [], correctAnswer: '' },
-                            { type: 'brainstorm', theme: 'rose', timer: 45, title: `Analyze ${topic}: Pros & Cons`, body: 'Post your ideas under each category:', imageUrl: '', options: ['Advantages', 'Challenges'], correctAnswer: '' },
+                            { type: 'drawing', theme: 'emerald', timer: 60, title: `Draw a diagram or concept of ${topic} 🎨`, body: 'Vote for the best drawing after submission!', imageUrl: '', options: [], correctAnswer: '' },
+                            { type: 'content', theme: 'rose', timer: 0, title: `Key Concepts & Applications`, body: deepSummary, imageUrl: '', options: [], correctAnswer: '' },
                             { type: 'open', theme: 'dark', timer: 45, title: `Exit Ticket: Summarize ${topic} in your own words`, body: 'Receive instant feedback upon submission:', imageUrl: '', options: [], correctAnswer: '' }
                         ];
                     }
@@ -2033,12 +2294,10 @@ function doGet(e) {
                     let selected = baseSlides.slice(0, slideCount);
                     while (selected.length < slideCount) {
                         selected.push({
-                            type: 'poll', theme: 'blue', timer: 30,
+                            type: 'pulse', theme: 'blue', timer: 20,
                             title: lang === 'si' ? `${topic} පාඩම ඔබට කෙසේ දැනේද?` : `How confident do you feel about ${topic}?`,
-                            body: lang === 'si' ? 'ඔබේ අදහස තෝරන්න:' : 'Select one option:',
-                            imageUrl: '',
-                            options: lang === 'si' ? ['ඉතා හොඳින් වැටහුණා 🌟', 'තව උදාහරණ අවශ්‍යයි 👍', 'නැවත පැහැදිලි කරන්න ❓'] : ['Completely clear 🌟', 'Need more examples 👍', 'Review again ❓'],
-                            correctAnswer: ''
+                            body: lang === 'si' ? 'ඔබේ Emoji එක තෝරන්න:' : 'Select your mood:',
+                            imageUrl: '', options: [], correctAnswer: ''
                         });
                     }
                     state.slides = selected.map((s, i) => ({ ...s, id: Date.now() + i }));
@@ -2048,12 +2307,13 @@ function doGet(e) {
                 document.getElementById('lesson-title-input').value = state.title;
                 state.responses = [];
                 state.onlineStudents = [];
+                state.drawingVotes = [];
+                state.drawingVotingSlide = -1;
                 saveLocalState();
                 loadSlideIntoEditor(0);
                 closeModal('modal-ai');
                 showToast(`"${topic}" සඳහා Slides ${state.slides.length} ක Presentation එක නිර්මාණය විය! ✨`);
             } catch (e) {
-                console.error(e);
                 showToast('AI Error: ' + (e.message || 'Check Gemini API Key and try again.'));
             } finally {
                 btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Presentation';
@@ -2082,7 +2342,7 @@ function doGet(e) {
             fetchResponsesFromSheets(false);
             state.autoSyncInterval = setInterval(() => {
                 if (state.autoSyncEnabled) fetchResponsesFromSheets(false);
-            }, 4500);
+            }, 4000);
         }
 
         function toggleAutoLiveSync() {
@@ -2106,7 +2366,12 @@ function doGet(e) {
                 await fetch(state.sheetsUrl, {
                     method: 'POST', mode: 'no-cors',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'updateSlide', pin: state.pin, activeSlide: state.currentSlideIndex })
+                    body: JSON.stringify({
+                        action: 'updateSlide',
+                        pin: state.pin,
+                        activeSlide: state.currentSlideIndex,
+                        votingSlide: state.drawingVotingSlide
+                    })
                 });
             } catch (e) {}
         }
@@ -2152,6 +2417,7 @@ function doGet(e) {
             const slide = state.slides[state.currentSlideIndex];
             const canvas = document.getElementById('present-canvas');
             document.getElementById('present-slide-indicator').innerText = `Slide ${state.currentSlideIndex + 1} / ${state.slides.length}`;
+            updateDrawingVoteUI();
 
             const slideResponses = state.responses.filter(r => Number(r.slideIndex) === state.currentSlideIndex);
             const uniqueJoined = new Map();
@@ -2171,7 +2437,7 @@ function doGet(e) {
                     <p class="text-lg font-extrabold">පිළිතුරු සඟවා ඇත (${slideResponses.length} Responses Received)</p>
                     <p class="text-xs opacity-75">ප්‍රතිඵල පෙන්වීමට ඉහළ "Reveal Results" බොත්තම ඔබන්න</p>
                 </div>`;
-            } else if (slide.type === 'poll' || slide.type === 'quiz') {
+            } else if (['poll', 'quiz', 'truefalse'].includes(slide.type)) {
                 const counts = {};
                 (slide.options || []).forEach(o => counts[o] = 0);
                 slideResponses.forEach(r => { if (counts[r.answer] !== undefined) counts[r.answer]++; });
@@ -2179,7 +2445,7 @@ function doGet(e) {
                 resultsHtml = `<div class="space-y-3 mt-5">` + (slide.options || []).map((opt, i) => {
                     const count = counts[opt] || 0;
                     const pct = slideResponses.length > 0 ? Math.round((count / slideResponses.length) * 100) : 0;
-                    const isCorrect = slide.type === 'quiz' && opt === slide.correctAnswer;
+                    const isCorrect = ['quiz', 'truefalse'].includes(slide.type) && opt === slide.correctAnswer;
                     return `
                         <div class="space-y-1">
                             <div class="flex justify-between text-xs sm:text-sm font-extrabold">
@@ -2195,6 +2461,36 @@ function doGet(e) {
                         </div>
                     `;
                 }).join('') + `</div>`;
+            } else if (slide.type === 'pulse') {
+                const moods = [
+                    { key: '🤩 Super Excited / Clear', emoji: '🤩', label: 'Super Clear' },
+                    { key: '🙂 Good / Following', emoji: '🙂', label: 'Good' },
+                    { key: '🤔 Need Example', emoji: '🤔', label: 'Need Example' },
+                    { key: '😵‍💫 Need Help', emoji: '😵‍💫', label: 'Need Help' }
+                ];
+                resultsHtml = `<div class="grid grid-cols-4 gap-3 mt-6">` + moods.map(m => {
+                    const cnt = slideResponses.filter(r => r.answer === m.key).length;
+                    return `<div class="p-4 rounded-2xl ${slide.theme === 'light' ? 'bg-slate-100 text-slate-800' : 'bg-white/15'} text-center space-y-1">
+                        <div class="text-4xl">${m.emoji}</div>
+                        <p class="text-2xl font-extrabold">${cnt}</p>
+                        <p class="text-[11px] font-bold opacity-80">${m.label}</p>
+                    </div>`;
+                }).join('') + `</div>`;
+            } else if (slide.type === 'matching') {
+                const total = slideResponses.length;
+                const perfect = slideResponses.filter(r => Number(r.points) === 200).length;
+                resultsHtml = `<div class="mt-5 space-y-3">
+                    <div class="p-4 rounded-2xl ${slide.theme === 'light' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-white/15'} flex items-center justify-between">
+                        <span class="font-extrabold text-sm">Submissions: ${total} • 100% Perfect Matches: ${perfect}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">` +
+                    (slide.options || []).map(pair => {
+                        const parts = pair.split('=');
+                        return `<div class="p-3 rounded-xl bg-white text-slate-800 text-xs font-extrabold flex items-center justify-between shadow-sm">
+                            <span>${(parts[0] || '').trim()}</span>
+                            <span class="text-emerald-600">➔ ${(parts[1] || '').trim()}</span>
+                        </div>`;
+                    }).join('') + `</div></div>`;
             } else if (slide.type === 'wordcloud') {
                 const freq = {};
                 slideResponses.forEach(r => { const w = r.answer.trim(); if (w) freq[w] = (freq[w] || 0) + 1; });
@@ -2227,14 +2523,28 @@ function doGet(e) {
                     `).join('')}
                 </div>`;
             } else if (slide.type === 'drawing') {
-                resultsHtml = `<div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[240px] overflow-y-auto custom-scrollbar pr-1">
-                    ${slideResponses.length === 0 ? '<p class="col-span-full text-center opacity-60 py-8 font-bold">සිසුන් අඳින චිත්‍ර මෙහි දිස්වනු ඇත...</p>' :
-                    slideResponses.map(r => `
-                        <div class="bg-white p-2 rounded-2xl shadow text-slate-800 text-center">
+                // Sort drawings by vote count descending
+                const drawingsWithVotes = slideResponses.map(r => {
+                    const key = r.realName || r.nickname;
+                    return { ...r, votes: getDrawingVoteCount(state.currentSlideIndex, key) };
+                }).sort((a, b) => b.votes - a.votes);
+
+                const topVotes = drawingsWithVotes.length > 0 ? drawingsWithVotes[0].votes : 0;
+
+                resultsHtml = `<div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[260px] overflow-y-auto custom-scrollbar pr-1">
+                    ${drawingsWithVotes.length === 0 ? '<p class="col-span-full text-center opacity-60 py-8 font-bold">සිසුන් අඳින චිත්‍ර මෙහි දිස්වනු ඇත...</p>' :
+                    drawingsWithVotes.map((r, idx) => {
+                        const isWinner = topVotes > 0 && r.votes === topVotes;
+                        return `
+                        <div class="bg-white p-2.5 rounded-2xl shadow-md text-slate-800 text-center relative border-2 ${isWinner ? 'border-amber-400 ring-2 ring-amber-300' : 'border-transparent'}">
+                            ${isWinner ? '<span class="absolute -top-2 -left-2 bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">👑 Best Art</span>' : ''}
+                            <span class="absolute top-2 right-2 bg-pink-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full shadow flex items-center gap-1">
+                                <i class="fa-solid fa-heart text-[9px]"></i> ${r.votes}
+                            </span>
                             <img src="${r.answer}" class="w-full h-28 object-contain rounded-xl bg-slate-50" alt="Drawing">
-                            <p class="text-[11px] font-extrabold mt-1">${getDisplayIdentity(r)}</p>
+                            <p class="text-[11px] font-extrabold mt-1.5 truncate">${getDisplayIdentity(r)}</p>
                         </div>
-                    `).join('')}
+                    `;}).join('')}
                 </div>`;
             }
 
@@ -2261,6 +2571,7 @@ function doGet(e) {
         function nextSlide() {
             if (state.currentSlideIndex < state.slides.length - 1) {
                 state.currentSlideIndex++;
+                state.drawingVotingSlide = -1;
                 renderPresentationSlide();
                 renderSlidesList();
                 startSlideTimer();
@@ -2271,6 +2582,7 @@ function doGet(e) {
         function prevSlide() {
             if (state.currentSlideIndex > 0) {
                 state.currentSlideIndex--;
+                state.drawingVotingSlide = -1;
                 renderPresentationSlide();
                 renderSlidesList();
                 startSlideTimer();
@@ -2299,6 +2611,11 @@ function doGet(e) {
                     studentMap.set(key, { realName: r.realName || 'Unknown', nickname: r.nickname || '—', avatar: '🎓', points: 0 });
                 }
                 studentMap.get(key).points += (Number(r.points) || 100);
+            });
+            // Add bonus points from drawing votes (+50 pts per vote)
+            state.drawingVotes.forEach(v => {
+                const key = v.artistRealName || v.artistNickname;
+                if (studentMap.has(key)) studentMap.get(key).points += 50;
             });
 
             document.getElementById('roster-count').innerText = studentMap.size;
@@ -2348,6 +2665,11 @@ function doGet(e) {
                 if (!scores[key]) scores[key] = { realName: r.realName, nickname: r.nickname, pts: 0 };
                 scores[key].pts += (Number(r.points) || 100);
             });
+            state.drawingVotes.forEach(v => {
+                const key = v.artistRealName || v.artistNickname;
+                if (scores[key]) scores[key].pts += 50;
+            });
+
             const sorted = Object.values(scores).sort((a, b) => b.pts - a.pts);
             const list = document.getElementById('leaderboard-list');
             if (sorted.length === 0) {
@@ -2383,10 +2705,13 @@ function doGet(e) {
                     state.title = data.lesson.title;
                     state.slides = data.lesson.slides;
                     state.currentSlideIndex = Number(data.lesson.activeSlide || 0);
+                    state.drawingVotingSlide = data.lesson.votingSlide !== undefined ? Number(data.lesson.votingSlide) : -1;
+                    state.sharedDrawings = data.drawings || [];
+                    state.drawingVotes = data.drawingVotes || [];
                     updateStudentScreenViewer(data.screenShare || null);
                     return true;
                 }
-            } catch (e) { console.error(e); }
+            } catch (e) {}
             return false;
         }
 
@@ -2453,16 +2778,24 @@ function doGet(e) {
         async function studentSyncSlide(manual = false) {
             if (!state.sheetsUrl) {
                 updateStudentScreenViewer(null);
-                renderStudentSlide();
-                if (manual) showToast('Slide යාවත්කාලීන විය!');
+                renderStudentDrawingGallery();
+                if (manual) {
+                    renderStudentSlide();
+                    showToast('Slide යාවත්කාලීන විය!');
+                }
                 return;
             }
             try {
                 const prevIndex = state.currentSlideIndex;
+                const prevVoting = state.drawingVotingSlide;
                 const found = await fetchLessonFromSheetsByPin(state.pin);
-                if (found && (prevIndex !== state.currentSlideIndex || manual)) {
-                    renderStudentSlide();
-                    if (manual) showToast('Teacher Slide සමඟ සම්බන්ධ විය!');
+                if (found) {
+                    if (prevIndex !== state.currentSlideIndex || manual) {
+                        renderStudentSlide();
+                        if (manual) showToast('Teacher Slide සමඟ සම්බන්ධ විය!');
+                    } else if (prevVoting !== state.drawingVotingSlide || state.drawingVotingSlide === state.currentSlideIndex) {
+                        renderStudentDrawingGallery();
+                    }
                 }
             } catch (e) {}
         }
@@ -2486,6 +2819,8 @@ function doGet(e) {
             const inputArea = document.getElementById('student-input-area');
             const submittedMsg = document.getElementById('student-submitted-msg');
 
+            renderStudentDrawingGallery();
+
             if (state.studentSubmittedSlides[state.currentSlideIndex]) {
                 inputArea.classList.add('hidden');
                 submittedMsg.classList.remove('hidden');
@@ -2501,15 +2836,43 @@ function doGet(e) {
                     ${slide.imageUrl ? `<img src="${slide.imageUrl}" class="w-full max-h-48 object-contain rounded-2xl border border-slate-200 bg-slate-50 p-1" alt="Slide Visual">` : ''}
                     <div class="p-4 bg-indigo-50/80 border border-indigo-100 rounded-2xl text-center space-y-1.5">
                         <p class="text-xs font-extrabold text-indigo-700"><i class="fa-solid fa-tv mr-1"></i> ගුරුවරයාගේ තිරය දෙස බලන්න</p>
-                        <p class="text-[11px] text-slate-500">ඊළඟ ක්‍රියාකාරකම (Quiz / Poll) පැමිණි විට මෙම තිරය ස්වයංක්‍රීයව යාවත්කාලීන වේ</p>
+                        <p class="text-[11px] text-slate-500">ඊළඟ ක්‍රියාකාරකම (Quiz / Poll / Drawing) පැමිණි විට මෙම තිරය ස්වයංක්‍රීයව යාවත්කාලීන වේ</p>
                     </div>`;
-            } else if (slide.type === 'poll' || slide.type === 'quiz') {
+            } else if (['poll', 'quiz', 'truefalse'].includes(slide.type)) {
                 inputArea.innerHTML = (slide.options || []).map((opt, idx) => `
                     <button type="button" onclick="submitStudentAnswer('${opt.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')" class="w-full p-3.5 text-left rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm text-slate-700 transition-all flex items-center gap-3">
                         <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0">${String.fromCharCode(65+idx)}</span>
                         <span>${opt}</span>
                     </button>
                 `).join('');
+            } else if (slide.type === 'pulse') {
+                const moods = [
+                    { val: '🤩 Super Excited / Clear', emoji: '🤩', label: 'ඉතා හොඳින් වැටහුණා' },
+                    { val: '🙂 Good / Following', emoji: '🙂', label: 'හොඳයි / පැහැදිලියි' },
+                    { val: '🤔 Need Example', emoji: '🤔', label: 'තව උදාහරණ ඕන' },
+                    { val: '😵‍💫 Need Help', emoji: '😵‍💫', label: 'නැවත පැහැදිලි කරන්න' }
+                ];
+                inputArea.innerHTML = `<div class="grid grid-cols-2 gap-3">` + moods.map(m => `
+                    <button type="button" onclick="submitStudentAnswer('${m.val}')" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50 text-center space-y-1 transition-all">
+                        <div class="text-3xl">${m.emoji}</div>
+                        <p class="text-xs font-extrabold text-slate-700">${m.label}</p>
+                    </button>
+                `).join('') + `</div>`;
+            } else if (slide.type === 'matching') {
+                const pairs = (slide.options || []).map(p => {
+                    const parts = p.split('=');
+                    return { left: (parts[0] || '').trim(), right: (parts[1] || '').trim() };
+                });
+                const shuffledRights = [...pairs.map(p => p.right)].sort(() => Math.random() - 0.5);
+                inputArea.innerHTML = `<div class="space-y-2.5">` + pairs.map((p, idx) => `
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-800">${idx + 1}. ${p.left}</span>
+                        <select id="match-sel-${idx}" class="p-2 bg-white border border-indigo-200 rounded-xl text-xs font-bold text-indigo-700 outline-none">
+                            <option value="">-- ගැළපෙන පිළිතුර තෝරන්න --</option>
+                            ${shuffledRights.map(r => `<option value="${r}">${r}</option>`).join('')}
+                        </select>
+                    </div>
+                `).join('') + `<button type="button" onclick="submitMatchingAnswers()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-extrabold text-sm shadow-md mt-2">Submit Matches 🔗</button></div>`;
             } else if (slide.type === 'wordcloud') {
                 inputArea.innerHTML = `
                     <input type="text" id="student-word-input" maxlength="25" placeholder="ඔබේ වචනය මෙහි ලියන්න..." class="w-full p-3.5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-bold focus:border-indigo-500 outline-none">
@@ -2535,22 +2898,41 @@ function doGet(e) {
             } else if (slide.type === 'drawing') {
                 inputArea.innerHTML = `
                     <div class="space-y-2.5">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
                             <div class="flex gap-2">
                                 <button type="button" onclick="setBrushColor('#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 border"></button>
                                 <button type="button" onclick="setBrushColor('#ef4444')" class="w-6 h-6 rounded-full bg-red-500"></button>
                                 <button type="button" onclick="setBrushColor('#3b82f6')" class="w-6 h-6 rounded-full bg-blue-500"></button>
                                 <button type="button" onclick="setBrushColor('#10b981')" class="w-6 h-6 rounded-full bg-emerald-500"></button>
                                 <button type="button" onclick="setBrushColor('#f59e0b')" class="w-6 h-6 rounded-full bg-amber-500"></button>
+                                <button type="button" onclick="setBrushColor('#9333ea')" class="w-6 h-6 rounded-full bg-purple-600"></button>
                             </div>
                             <button type="button" onclick="clearDrawingBoard()" class="text-xs text-rose-600 font-extrabold hover:underline">Clear</button>
                         </div>
-                        <canvas id="student-draw-canvas" width="400" height="220" class="w-full bg-slate-50 border-2 border-slate-300 rounded-2xl touch-none cursor-crosshair"></canvas>
+                        <canvas id="student-draw-canvas" width="400" height="230" class="w-full bg-slate-50 border-2 border-slate-300 rounded-2xl touch-none cursor-crosshair"></canvas>
                         <button type="button" onclick="submitStudentDrawing()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-extrabold text-sm shadow-md">Submit Drawing 🎨</button>
                     </div>
                 `;
                 initDrawingBoard();
             }
+        }
+
+        function submitMatchingAnswers() {
+            const slide = state.slides[state.currentSlideIndex];
+            const pairs = (slide.options || []).map(p => {
+                const parts = p.split('=');
+                return { left: (parts[0] || '').trim(), right: (parts[1] || '').trim() };
+            });
+            let correctCount = 0;
+            const chosenSummary = [];
+            for (let i = 0; i < pairs.length; i++) {
+                const sel = document.getElementById(`match-sel-${i}`);
+                if (!sel || !sel.value) return showToast('කරුණාකර සියලුම යුගල සඳහා පිළිතුරු තෝරන්න!');
+                if (sel.value === pairs[i].right) correctCount++;
+                chosenSummary.push(`${pairs[i].left} -> ${sel.value}`);
+            }
+            const earned = correctCount === pairs.length ? 200 : Math.max(50, Math.round((correctCount / pairs.length) * 150));
+            submitStudentAnswer(chosenSummary.join(' | '), earned);
         }
 
         function submitBrainstormIdea() {
@@ -2593,23 +2975,30 @@ function doGet(e) {
 
         function submitStudentDrawing() {
             const temp = document.createElement('canvas');
-            temp.width = 200; temp.height = 110;
-            temp.getContext('2d').drawImage(drawingCanvas, 0, 0, 200, 110);
-            submitStudentAnswer(temp.toDataURL('image/jpeg', 0.6));
+            temp.width = 240; temp.height = 138;
+            temp.getContext('2d').drawImage(drawingCanvas, 0, 0, 240, 138);
+            const imgData = temp.toDataURL('image/jpeg', 0.65);
+            state.sharedDrawings.push({
+                slideIndex: state.currentSlideIndex,
+                realName: state.studentRealName,
+                nickname: state.studentNickname,
+                image: imgData
+            });
+            submitStudentAnswer(imgData);
         }
 
-        async function submitStudentAnswer(answer) {
+        async function submitStudentAnswer(answer, overridePoints = null) {
             if (!answer || !answer.trim()) return showToast('කරුණාකර පිළිතුරක් ඇතුළත් කරන්න!');
 
             const slide = state.slides[state.currentSlideIndex];
-            let earnedPoints = 100;
-            if (slide.type === 'quiz') {
+            let earnedPoints = overridePoints !== null ? overridePoints : 100;
+            if (overridePoints === null && ['quiz', 'truefalse'].includes(slide.type)) {
                 earnedPoints = (answer.trim() === slide.correctAnswer) ? 200 : 50;
             }
 
             state.studentScore += earnedPoints;
             document.getElementById('student-score-badge').innerText = state.studentScore;
-            document.getElementById('student-points-earned-text').innerText = slide.type === 'quiz'
+            document.getElementById('student-points-earned-text').innerText = ['quiz', 'truefalse'].includes(slide.type)
                 ? (earnedPoints === 200 ? `🎉 නිවැරදි පිළිතුරක්! ${state.studentRealName} හට +200 Points!` : `පිළිතුර යොමු විය (+${earnedPoints} pts). නිවැරදි පිළිතුර: ${slide.correctAnswer}`)
                 : `${state.studentRealName} හට +${earnedPoints} Points එකතු විය!`;
 
@@ -2675,13 +3064,17 @@ function doGet(e) {
                 entry.count += 1;
                 entry.totalPoints += (Number(r.points) || 100);
             });
+            state.drawingVotes.forEach(v => {
+                const key = v.artistRealName || v.artistNickname;
+                if (studentTotals.has(key)) studentTotals.get(key).totalPoints += 50;
+            });
 
             const sortedStudents = Array.from(studentTotals.values()).sort((a, b) => b.totalPoints - a.totalPoints);
 
             document.getElementById('stat-students').innerText = sortedStudents.length;
             document.getElementById('stat-responses').innerText = state.responses.length;
 
-            const quizResponses = state.responses.filter(r => r.slideType === 'quiz');
+            const quizResponses = state.responses.filter(r => ['quiz', 'truefalse'].includes(r.slideType));
             const correctQuizzes = quizResponses.filter(r => Number(r.points) === 200);
             const acc = quizResponses.length > 0 ? Math.round((correctQuizzes.length / quizResponses.length) * 100) : 100;
             document.getElementById('stat-accuracy').innerText = `${acc}%`;
@@ -2705,23 +3098,27 @@ function doGet(e) {
             }
 
             const tbody = document.getElementById('analytics-table-body');
-            tbody.innerHTML = state.responses.map(r => `
+            tbody.innerHTML = state.responses.map(r => {
+                const extraVotes = r.slideType === 'drawing' ? getDrawingVoteCount(r.slideIndex, r.realName || r.nickname) : 0;
+                return `
                 <tr class="hover:bg-slate-50">
                     <td class="py-3 px-4 font-extrabold text-slate-900">${r.realName || '—'}</td>
                     <td class="py-3 px-4 font-semibold text-indigo-600">${r.nickname || '—'}</td>
                     <td class="py-3 px-4 text-slate-500 font-bold">Slide ${Number(r.slideIndex) + 1}</td>
                     <td class="py-3 px-4"><span class="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded font-bold uppercase text-[10px]">${r.slideType}</span></td>
-                    <td class="py-3 px-4 font-medium text-slate-700 max-w-xs truncate">${r.slideType === 'drawing' ? '🎨 [Drawing Image]' : r.answer}</td>
-                    <td class="py-3 px-4 font-extrabold text-emerald-600">+${r.points || 100}</td>
+                    <td class="py-3 px-4 font-medium text-slate-700 max-w-xs truncate">${r.slideType === 'drawing' ? `🎨 [Drawing • ${extraVotes} ❤️ Votes]` : r.answer}</td>
+                    <td class="py-3 px-4 font-extrabold text-emerald-600">+${(Number(r.points) || 100) + (extraVotes * 50)}</td>
                 </tr>
-            `).join('');
+            `;}).join('');
         }
 
         function exportReportCSV() {
             let csv = 'Real Name,Nickname,Slide Number,Activity Type,Response,Points\n';
             state.responses.forEach(r => {
-                const cleanAns = r.slideType === 'drawing' ? '[Drawing]' : `"${String(r.answer).replace(/"/g, '""')}"`;
-                csv += `"${r.realName || ''}","${r.nickname || ''}",${Number(r.slideIndex) + 1},"${r.slideType}",${cleanAns},${r.points || 100}\n`;
+                const extraVotes = r.slideType === 'drawing' ? getDrawingVoteCount(r.slideIndex, r.realName || r.nickname) : 0;
+                const cleanAns = r.slideType === 'drawing' ? `[Drawing - ${extraVotes} Votes]` : `"${String(r.answer).replace(/"/g, '""')}"`;
+                const pts = (Number(r.points) || 100) + (extraVotes * 50);
+                csv += `"${r.realName || ''}","${r.nickname || ''}",${Number(r.slideIndex) + 1},"${r.slideType}",${cleanAns},${pts}\n`;
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
@@ -2767,7 +3164,8 @@ function doGet(e) {
                         pin: state.pin,
                         title: state.title,
                         slides: state.slides,
-                        activeSlide: state.currentSlideIndex
+                        activeSlide: state.currentSlideIndex,
+                        votingSlide: state.drawingVotingSlide
                     })
                 });
                 if (!silent) showToast('පාඩම සාර්ථකව Google Sheet වෙත Save විය! ✅');
@@ -2810,6 +3208,8 @@ function doGet(e) {
             state.pin = lesson.pin;
             state.slides = lesson.slides;
             state.responses = [];
+            state.drawingVotes = [];
+            state.drawingVotingSlide = -1;
             document.getElementById('lesson-title-input').value = state.title;
             document.getElementById('display-pin').innerText = state.pin;
             document.getElementById('present-pin').innerText = state.pin;
@@ -2831,6 +3231,7 @@ function doGet(e) {
                 if (data.status === 'success') {
                     state.responses = data.responses || [];
                     state.onlineStudents = data.students || [];
+                    state.drawingVotes = data.drawingVotes || [];
                     renderPresentationSlide();
                     if (!document.getElementById('view-analytics').classList.contains('hidden')) {
                         renderAnalytics();
